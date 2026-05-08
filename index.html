@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpi 4000 — Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAFA;
+  --bg-alt: #F2F2F2;
+  --bg-dark: #2C3E3A;
+  --ink: #1A1A1A;
+  --ink2: #3A3A3A;
+  --ink3: #6B6B6B;
+  --ink4: #9A9A9A;
+  --line: #E5E5E5;
+  --line2: #D0D0D0;
+  --green: #2D8A5F;
+  --green-hover: #236B48;
+  --green-light: #3DA373;
+  --green-bg: #EAF4EE;
+  --green-dark: #1E5C40;
+  --amber: #D49A2E;
+  --red: #C04F3A;
+  --font: 'Poppins', -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-weight: 400; }
+
+/* NAVBAR */
+.navbar { background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.logo-hex { width: 44px; height: 50px; position: relative; }
+.logo-hex svg { width: 100%; height: 100%; display: block; }
+.brand { font-family: var(--font); font-weight: 600; font-size: 22px; color: var(--ink); letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-link { color: var(--ink2); font-weight: 500; font-size: 14px; cursor: pointer; transition: color .15s; }
+.nav-link:hover { color: var(--green); }
+.nav-link::after { content: ' ⌄'; color: var(--ink4); font-weight: 400; margin-left: 2px; }
+
+/* HERO */
+.hero { background: var(--bg); padding: 60px 32px 40px; max-width: 1280px; margin: 0 auto; position: relative; }
+.hero-bar { display: flex; gap: 24px; align-items: flex-start; }
+.green-bar { width: 3px; background: var(--green); flex-shrink: 0; align-self: stretch; min-height: 60px; }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
+.hero .subtitle { font-size: 17px; color: var(--ink2); margin-top: 18px; max-width: 640px; font-weight: 400; line-height: 1.65; }
+
+/* BIG STATS (like 1309 km / 22000 dsl+) */
+.big-stats { max-width: 1280px; margin: 0 auto; padding: 20px 32px 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px; }
+.big-stat { }
+.big-stat .num { font-size: clamp(32px, 4vw, 56px); font-weight: 200; color: var(--ink3); line-height: 1; letter-spacing: -0.02em; }
+.big-stat .num .unit-sm { font-size: 0.75em; font-weight: 200; }
+.big-stat .label { font-size: 15px; color: var(--ink3); margin-top: 8px; font-weight: 400; }
+
+/* SECTIONS */
+main { max-width: 1280px; margin: 0 auto; padding: 20px 32px 80px; }
+.section { margin-bottom: 54px; }
+.section-head { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px; }
+.section-head .bar { width: 3px; background: var(--green); flex-shrink: 0; align-self: stretch; }
+.section-head h2 { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.section-head p { color: var(--ink3); margin-top: 6px; font-size: 14px; font-weight: 400; }
+
+/* PANELS */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 24px 28px; }
+.panel-label { font-size: 13px; color: var(--ink3); font-weight: 500; margin-bottom: 12px; }
+
+/* BUTTONS (pill verdi stile alpi4000) */
+.btn-pill { font-family: var(--font); font-weight: 500; font-size: 14px; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; color: var(--ink2); cursor: pointer; transition: all 0.18s; }
+.btn-pill:hover { border-color: var(--green); color: var(--green); }
+.btn-pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-pill.active:hover { background: var(--green-hover); border-color: var(--green-hover); color: #fff; }
+
+.btn-group { display: inline-flex; background: #fff; border: 1px solid var(--line2); border-radius: 999px; overflow: hidden; padding: 3px; }
+.btn-group button { background: transparent; border: none; padding: 7px 18px; font-family: var(--font); font-weight: 500; font-size: 13px; color: var(--ink3); cursor: pointer; border-radius: 999px; transition: all 0.15s; }
+.btn-group button.active { background: var(--green); color: #fff; }
+
+/* PARAMS */
+.params-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.params-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+.tip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--line); color: var(--ink3); font-size: 10px; font-weight: 700; cursor: help; vertical-align: middle; margin-left: 4px; position: relative; }
+.tip:hover { background: var(--green); color: #fff; }
+.param-item label { display: block; font-size: 12px; color: var(--ink3); font-weight: 500; margin-bottom: 6px; }
+.param-item input[type=number], .param-item select { width: 100%; padding: 10px 12px; border: 1px solid var(--line2); background: #fff; font-family: var(--font); font-size: 14px; color: var(--ink); font-weight: 500; border-radius: 4px; transition: border-color .15s; }
+.param-item input:focus, .param-item select:focus { outline: none; border-color: var(--green); }
+.param-item input:disabled { background: var(--bg-alt); color: var(--ink4); }
+.zone-slider { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; background: var(--line); border-radius: 2px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--green), 0 2px 4px rgba(0,0,0,0.1); cursor: pointer; margin-top: -9px; transition: background .15s; }
+input[type=range]::-webkit-slider-thumb:hover { background: var(--green-hover); }
+input[type=range]::-moz-range-track { height: 4px; background: var(--line); border-radius: 2px; }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--green); cursor: pointer; }
+.zone-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink4); margin-top: 10px; font-weight: 500; }
+.zone-current { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.zone-current .z-name { font-size: 18px; font-weight: 700; color: var(--green); }
+.zone-current .z-val { font-size: 14px; color: var(--ink2); font-weight: 500; }
+
+.params-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink3); line-height: 1.6; }
+
+/* BALANCE */
+.balance-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 14px 22px; background: var(--green-bg); border: 1px solid #C8E0D3; border-radius: 4px; margin-bottom: 18px; }
+.balance-label { font-size: 13px; color: var(--green-dark); font-weight: 600; }
+.balance-bar { width: 140px; height: 6px; background: #fff; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); }
+.balance-fill { height: 100%; transition: all 0.3s; border-radius: 3px; }
+.balance-meta { font-size: 13px; color: var(--ink2); font-weight: 400; }
+.balance-meta b { font-weight: 600; color: var(--ink); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead { background: var(--bg-dark); color: #fff; }
+thead th { font-weight: 500; font-size: 11px; letter-spacing: 0.04em; padding: 14px 10px; text-align: right; white-space: nowrap; text-transform: uppercase; }
+thead th:nth-child(1), thead th:nth-child(2) { text-align: left; }
+tbody td { padding: 12px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody td:nth-child(1), tbody td:nth-child(2) { text-align: left; }
+tbody tr { transition: background .1s; }
+tbody tr:hover { background: var(--bg-alt); }
+tbody tr.day-break td { border-bottom: 3px solid var(--green); padding-bottom: 14px; }
+
+td .stage-num { font-weight: 700; font-size: 18px; color: var(--green); }
+td .route { font-size: 14px; white-space: nowrap; font-weight: 400; }
+td .route .from { color: var(--ink3); }
+td .route .arr { color: var(--line2); margin: 0 5px; }
+td .route .to { color: var(--ink); font-weight: 600; }
+td .num-val { font-weight: 600; font-size: 15px; color: var(--ink); }
+td .cum-val { color: var(--ink2); font-weight: 500; }
+td .rem-val { color: var(--ink4); font-weight: 400; }
+.pct-box { display: inline-block; min-width: 56px; position: relative; height: 22px; background: var(--bg-alt); border-radius: 11px; overflow: hidden; border: 1px solid var(--line); }
+.pct-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); transition: width 0.3s; border-radius: 11px 0 0 11px; }
+.pct-txt { position: relative; z-index: 1; line-height: 20px; font-size: 11px; font-weight: 600; color: var(--ink); padding: 0 8px; display: block; text-align: center; }
+.intensity-tag { display: inline-block; padding: 4px 12px; font-size: 11px; font-weight: 500; border-radius: 999px; white-space: nowrap; }
+.time-cell { font-size: 13px; white-space: nowrap; font-weight: 500; }
+.t-min { color: var(--green); }
+.t-med { color: var(--ink); font-weight: 600; }
+.t-max { color: var(--red); }
+.break-btn { font-family: var(--font); font-size: 11px; font-weight: 500; padding: 5px 10px; background: #fff; border: 1px solid var(--line2); color: var(--ink3); cursor: pointer; white-space: nowrap; border-radius: 999px; transition: all .15s; }
+.break-btn:hover { border-color: var(--green); color: var(--green); }
+.break-btn.on { background: var(--green); color: #fff; border-color: var(--green); }
+.break-btn.on:hover { background: var(--green-hover); border-color: var(--green-hover); }
+tfoot td { padding: 16px 10px; border-top: 2px solid var(--ink); background: var(--bg-alt); font-weight: 600; font-size: 14px; }
+
+/* ACTUAL TIME INPUTS */
+.act-input { width:50px; padding:3px 4px; font-size:11px; border:1px solid var(--line2); border-radius:3px; text-align:center; font-family:var(--font); font-weight:600; color:var(--ink); background:#fff; }
+.act-input:focus { border-color:var(--green); outline:none; box-shadow:0 0 0 2px rgba(30,92,64,.10); }
+.act-input.has-val { border-color:var(--green); background:#EAF4EE; color:var(--green); }
+.act-input.invalid { border-color:#D04020; background:#FFF0EE; color:#D04020; }
+tbody tr.done td { background:#F7FAF8; }
+tbody tr.done .t-min, tbody tr.done .t-med, tbody tr.done .t-max { color:var(--ink4); text-decoration:line-through; font-weight:400; }
+tbody tr.done .ride-actual { color:var(--green); font-weight:700; }
+tbody tr.adj-faster .adj-est { color:var(--green); font-style:italic; }
+tbody tr.adj-slower .adj-est { color:var(--red); font-style:italic; }
+.pf-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap; }
+.pf-badge.faster { background:#EAF4EE; color:var(--green); }
+.pf-badge.slower { background:#F5E1DC; color:#8A3322; }
+.pf-badge.neutral { background:var(--bg-alt); color:var(--ink3); }
+
+/* REGISTER CENTRAL BUTTON */
+.reg-main-wrap { display:flex; align-items:center; gap:12px; margin-top:18px; padding:14px 18px; background:#fff; border:2px solid var(--green); border-radius:6px; flex-wrap:wrap; }
+.reg-main-btn { padding:12px 22px; font-family:var(--font); font-size:14px; font-weight:700; border:none; border-radius:6px; cursor:pointer; transition:all .12s; white-space:nowrap; }
+.reg-main-btn.s-arr { background:var(--green); color:#fff; }
+.reg-main-btn.s-arr:hover { background:var(--green-hover); }
+.reg-main-btn.s-dep { background:#D06020; color:#fff; }
+.reg-main-btn.s-dep:hover { background:#B05010; }
+.reg-main-btn.s-done { background:var(--bg-alt); color:var(--ink3); cursor:default; font-size:13px; border:1px solid var(--line2); }
+.undo-btn { padding:10px 16px; font-family:var(--font); font-size:12px; font-weight:600; background:none; border:1px solid var(--line2); border-radius:4px; color:var(--ink3); cursor:pointer; transition:all .12s; white-space:nowrap; }
+.undo-btn:hover:not([disabled]) { border-color:var(--red); color:var(--red); }
+.undo-btn[disabled] { opacity:.35; cursor:default; }
+.reg-next-info { font-size:12px; color:var(--ink3); line-height:1.5; }
+
+/* DAY VIEW */
+.day-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 16px; overflow: hidden; }
+.day-head { padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #fff; border-bottom: 1px solid var(--line); border-left: 3px solid var(--green); }
+.day-num-block { display: flex; align-items: baseline; gap: 10px; }
+.day-num-block .lbl { font-size: 11px; color: var(--ink4); font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; }
+.day-num-block .num { font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
+.day-meta { display: flex; gap: 22px; font-size: 15px; font-weight: 500; flex-wrap: wrap; align-items: center; }
+.day-meta .val { color: var(--ink); font-weight: 600; }
+.day-meta .u { font-size: 12px; color: var(--ink4); font-weight: 400; margin-left: 3px; }
+.day-stages { padding: 4px 24px; background: var(--bg); }
+.day-stage { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.day-stage:last-child { border-bottom: none; }
+.day-stage .id { font-weight: 700; font-size: 14px; color: var(--green); width: 24px; flex-shrink: 0; }
+.day-foot { padding: 12px 24px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink3); flex-wrap: wrap; gap: 8px; background: var(--bg-alt); border-top: 1px solid var(--line); }
+.day-foot b { color: var(--ink); font-weight: 600; }
+
+.load-pct-tag { font-weight: 600; font-size: 11px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* CHART */
+.chart-card { padding: 24px 28px; background: #fff; border: 1px solid var(--line); border-radius: 4px; margin-top: 20px; }
+.chart-bars { position: relative; height: 160px; display: flex; align-items: flex-end; gap: 8px; padding: 0 6px; border-bottom: 2px solid var(--ink3); }
+.chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.chart-bar-top { font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 3px; white-space: nowrap; }
+.chart-bar { width: 80%; border-radius: 3px 3px 0 0; min-height: 2px; }
+.chart-sub-row { display: flex; gap: 8px; padding: 6px 6px 0; }
+.chart-sub-item { flex: 1; text-align: center; font-size: 10px; color: var(--ink3); line-height: 1.4; padding-top: 4px; }
+.chart-sub-day { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+.chart-legend { display: flex; gap: 16px; margin-top: 16px; font-size: 12px; color: var(--ink3); flex-wrap: wrap; font-weight: 500; }
+.chart-swatch { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: middle; border-radius: 2px; }
+
+/* TOOLTIP */
+.tip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; background: var(--ink3); color: #fff; border-radius: 50%; font-size: 9px; font-weight: 700; cursor: pointer; flex-shrink: 0; user-select: none; vertical-align: middle; margin-left: 4px; border: none; padding: 0; }
+.tip-box { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: #1a1a1a; color: #fff; padding: 9px 12px; border-radius: 5px; font-size: 11px; font-weight: 400; white-space: normal; width: 230px; z-index: 300; line-height: 1.55; box-shadow: 0 4px 16px rgba(0,0,0,0.3); pointer-events: none; }
+.tip-box::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #1a1a1a; }
+.tip.open .tip-box { display: block; }
+
+/* NOTES */
+.notes { background: var(--bg-dark); color: #fff; padding: 28px 32px; margin-top: 40px; border-radius: 4px; border-left: 3px solid var(--green-light); }
+.notes h3 { font-weight: 700; font-size: 16px; margin-bottom: 12px; color: #fff; }
+.notes p { font-size: 13px; color: #C8D0CE; line-height: 1.7; margin-bottom: 8px; }
+.notes p b { color: #fff; font-weight: 600; }
+
+/* FOOTER */
+footer { background: var(--bg-dark); color: var(--ink4); padding: 24px 32px; text-align: center; font-size: 12px; margin-top: 40px; border-top: 3px solid var(--green); }
+footer a { color: var(--green-light); text-decoration: none; font-weight: 500; }
+footer a:hover { color: #fff; }
+
+@media (max-width: 760px) {
+  .navbar { padding: 12px 16px; }
+  .nav-links { display: none; }
+  .hero { padding: 30px 20px 20px; }
+  .big-stats { padding: 10px 20px 40px; gap: 24px; }
+  main { padding: 10px 16px 40px; }
+  .panel { padding: 18px; }
+  table { font-size: 11px; }
+  thead th, tbody td { padding: 8px 6px; }
+  .section-head h2 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="https://www.alpi4000.it/" target="_blank" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit">
+      <div class="logo-hex">
+        <svg viewBox="0 0 44 50" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="22,2 41,12 41,38 22,48 3,38 3,12" fill="#2D8A5F" stroke="#fff" stroke-width="1"/>
+          <polygon points="22,5 38,13.5 38,36.5 22,45 6,36.5 6,13.5" fill="none" stroke="#fff" stroke-width="0.6" stroke-dasharray="2 1.5"/>
+          <text x="22" y="28" text-anchor="middle" fill="#fff" font-family="Poppins,sans-serif" font-weight="700" font-size="10" letter-spacing="0.5">4000</text>
+        </svg>
+      </div>
+      <div class="brand">Alpi 4000</div>
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bar">
+    <div class="green-bar"></div>
+    <div>
+      <h1>Planner tappe</h1>
+      <p class="subtitle">Strumento di programmazione del percorso: raggruppamento libero delle 13 tappe in giorni, bilanciamento automatico del carico e stima dei tempi di percorrenza.<br>Tempi calcolati segmento per segmento sui GPX ufficiali (2430 segmenti).</p>
+    </div>
+  </div>
+</section>
+
+<section class="big-stats" id="heroStats"></section>
+
+<main id="app"></main>
+
+<footer>
+  Planner non ufficiale · Dati GPX ufficiali (maggio 2026) · <a href="https://www.alpi4000.it/letappe" target="_blank">alpi4000.it</a>
+</footer>
+
+<script>
+// === DATA ===
+const STAGES = [
+  {id:1,from:"Bormio",to:"P.so Bernina",km:57,elev:2049},
+  {id:2,from:"P.so Bernina",to:"Vendrogno",km:122,elev:1091},
+  {id:3,from:"Vendrogno",to:"Rescaldina",km:86,elev:1044},
+  {id:4,from:"Rescaldina",to:"Gorgonzola",km:64,elev:144},
+  {id:5,from:"Gorgonzola",to:"Albano S.A.",km:57,elev:206},
+  {id:6,from:"Albano S.A.",to:"Schilpario",km:89,elev:1850},
+  {id:7,from:"Schilpario",to:"Bormio",km:119,elev:2945},
+  {id:8,from:"Bormio",to:"Spormaggiore",km:126,elev:2700},
+  {id:9,from:"Spormaggiore",to:"Feltre",km:159,elev:2096},
+  {id:10,from:"Feltre",to:"Pieve di Cadore",km:87,elev:1482},
+  {id:11,from:"Pieve di Cadore",to:"Rocca Pietore",km:109,elev:2469},
+  {id:12,from:"Rocca Pietore",to:"Merano",km:136,elev:1568},
+  {id:13,from:"Merano",to:"Bormio Arrivo",km:98,elev:2571},
+];
+const TOTAL_KM=STAGES.reduce((s,t)=>s+t.km,0);
+const TOTAL_ELEV=STAGES.reduce((s,t)=>s+t.elev,0);
+const N=STAGES.length;
+
+const SEGS={
+  1:[[537.0,0.0205],[534.0,0.0533],[523.0,0.0757],[501.0,0.0514],[518.0,0.0359],[547.0,-0.0219],[509.0,0.0076],[522.0,0.0134],[622.0,0.0023],[576.0,-0.0199],[516.0,0.0163],[505.0,0.0218],[520.0,-0.0074],[564.0,0.0096],[558.0,0.0082],[549.0,0.014],[520.0,0.0148],[577.0,0.0406],[531.0,0.0713],[501.0,0.0618],[533.0,0.0699],[527.0,0.0342],[557.0,0.0646],[502.0,0.0763],[505.0,0.0591],[554.0,0.0763],[574.0,0.0764],[554.0,0.0552],[513.0,0.0811],[533.0,0.0611],[500.0,0.0637],[504.0,0.0612],[521.0,0.0571],[529.0,0.0543],[508.0,0.0994],[506.0,0.0421],[550.0,0.0671],[508.0,0.0883],[526.0,0.0456],[572.0,0.0569],[538.0,0.0441],[557.0,0.0359],[530.0,0.0754],[504.0,0.08],[564.0,0.0527],[540.0,0.0394],[516.0,-0.0607],[517.0,-0.058],[668.0,-0.061],[503.0,-0.0611],[542.0,-0.0778],[513.0,-0.0758],[506.0,-0.0765],[560.0,-0.0038],[504.0,0.0482],[526.0,0.07],[518.0,0.0596],[516.0,0.0851],[511.0,0.0777],[508.0,-0.0642],[519.0,-0.0581],[513.0,-0.0507],[514.0,-0.067],[510.0,-0.0636],[523.0,-0.0658],[535.0,-0.063],[502.0,-0.0623],[532.0,-0.0712],[572.0,-0.037],[519.0,-0.0446],[510.0,-0.0389],[506.0,0.0158],[594.0,0.0012],[515.0,0.0039],[530.0,0.0156],[539.0,0.0133],[575.0,0.0149],[563.0,0.0188],[597.0,0.0096],[519.0,0.0308],[553.0,0.029],[579.0,0.0444],[535.0,0.0136],[513.0,0.0557],[510.0,0.0543],[519.0,0.0559],[505.0,0.0691],[582.0,0.0456],[529.0,0.0872],[506.0,0.0409],[505.0,0.0933],[515.0,0.0599],[567.0,0.0582],[517.0,-0.008],[504.0,-0.0972],[513.0,-0.1022],[508.0,-0.0962],[508.0,-0.0874],[512.0,-0.0262],[526.0,-0.0429],[532.0,-0.0013],[502.0,0.0922],[503.0,0.0951],[507.0,0.0549],[509.0,0.0971],[528.0,0.0774],[529.0,0.0883],[518.0,-0.0163],[79.0,-0.0589]],
+  2:[[565.0,-0.0288],[630.0,-0.0372],[542.0,-0.034],[511.0,-0.0447],[537.0,-0.0851],[537.0,-0.0562],[524.0,-0.0371],[585.0,-0.0449],[503.0,-0.0256],[551.0,-0.0226],[513.0,-0.0276],[523.0,-0.0276],[649.0,-0.018],[544.0,-0.0221],[501.0,-0.004],[524.0,-0.0663],[504.0,-0.0663],[501.0,-0.0593],[512.0,-0.0594],[564.0,-0.0397],[601.0,-0.0245],[515.0,-0.0241],[521.0,-0.0063],[518.0,-0.0226],[511.0,-0.0053],[519.0,-0.0187],[507.0,-0.0614],[825.0,-0.0325],[507.0,-0.0222],[526.0,0.0068],[503.0,-0.025],[530.0,-0.0202],[510.0,-0.0067],[524.0,-0.0161],[527.0,0.0014],[652.0,0.0519],[514.0,0.0422],[504.0,0.002],[575.0,0.0075],[538.0,0.0],[555.0,-0.0052],[519.0,0.0039],[504.0,0.0286],[528.0,0.0227],[502.0,-0.0077],[526.0,-0.0079],[523.0,0.0194],[518.0,-0.005],[542.0,0.0127],[508.0,-0.0132],[508.0,0.0028],[570.0,0.0211],[514.0,-0.0117],[506.0,0.0014],[576.0,-0.0169],[810.0,-0.0053],[506.0,0.0474],[521.0,-0.0233],[505.0,0.0065],[503.0,0.0017],[531.0,0.0051],[505.0,0.0071],[513.0,0.0078],[513.0,-0.0256],[637.0,0.0244],[587.0,-0.0178],[508.0,-0.0127],[519.0,-0.0116],[540.0,0.0079],[506.0,0.0105],[507.0,0.0096],[503.0,-0.0651],[503.0,-0.0924],[522.0,-0.0591],[512.0,-0.0711],[517.0,-0.1284],[517.0,-0.0646],[530.0,-0.0156],[518.0,0.0033],[517.0,-0.1084],[504.0,-0.0871],[832.0,-0.0191],[722.0,-0.0117],[540.0,0.0],[504.0,-0.0839],[532.0,-0.0821],[508.0,-0.0548],[510.0,-0.0765],[503.0,-0.0969],[508.0,-0.0846],[617.0,-0.0644],[520.0,-0.081],[505.0,-0.0535],[560.0,-0.0276],[511.0,-0.0117],[537.0,-0.0309],[503.0,-0.027],[545.0,-0.0238],[520.0,-0.0421],[516.0,-0.0144],[509.0,-0.0424],[504.0,-0.0729],[530.0,-0.0738],[510.0,-0.0776],[520.0,-0.0456],[526.0,-0.0513],[523.0,0.0038],[571.0,-0.0275],[502.0,-0.0202],[513.0,-0.0509],[510.0,-0.1052],[520.0,-0.0613],[716.0,-0.0094],[546.0,-0.0306],[544.0,-0.0126],[505.0,-0.0283],[647.0,-0.0172],[527.0,-0.0621],[500.0,-0.0503],[532.0,-0.0486],[512.0,-0.0569],[507.0,-0.0504],[500.0,-0.0691],[516.0,-0.0512],[549.0,-0.031],[504.0,-0.028],[528.0,-0.0179],[568.0,-0.0153],[534.0,-0.054],[526.0,-0.0014],[555.0,-0.0185],[521.0,-0.0154],[558.0,-0.021],[536.0,-0.0384],[508.0,-0.0304],[608.0,0.0092],[530.0,0.0307],[509.0,-0.0292],[503.0,-0.0602],[561.0,-0.0211],[564.0,-0.0033],[525.0,-0.012],[893.0,-0.0077],[562.0,-0.0086],[825.0,-0.0071],[688.0,-0.0039],[670.0,-0.0038],[536.0,-0.0032],[504.0,-0.0008],[504.0,0.0026],[598.0,-0.0026],[606.0,-0.0024],[555.0,-0.0008],[525.0,-0.0014],[508.0,0.0017],[550.0,-0.0008],[520.0,0.0014],[542.0,0.0042],[540.0,-0.0079],[550.0,0.0117],[501.0,0.0006],[524.0,0.012],[509.0,-0.0185],[555.0,-0.0003],[550.0,0.0369],[501.0,0.0066],[544.0,-0.0422],[542.0,-0.0029],[823.0,0.0005],[510.0,0.0011],[505.0,0.0025],[577.0,0.0007],[515.0,-0.0025],[500.0,-0.0029],[539.0,0.0013],[509.0,0.0011],[543.0,0.0024],[724.0,0.0008],[511.0,0.0101],[565.0,0.0177],[535.0,-0.0008],[519.0,-0.0129],[598.0,0.0031],[506.0,0.0048],[534.0,0.0024],[566.0,-0.0028],[553.0,-0.0047],[507.0,0.0048],[525.0,0.016],[523.0,0.0109],[634.0,0.0025],[523.0,0.0371],[508.0,0.0132],[535.0,-0.0366],[521.0,-0.02],[551.0,-0.0122],[591.0,0.0077],[534.0,0.0129],[523.0,-0.0227],[505.0,-0.0025],[517.0,-0.0102],[542.0,-0.004],[545.0,-0.0081],[523.0,0.0178],[513.0,0.0036],[509.0,0.0028],[501.0,-0.0063],[617.0,-0.0046],[509.0,0.005],[506.0,0.05],[504.0,0.0817],[502.0,0.0689],[514.0,0.0498],[501.0,0.0816],[556.0,0.0668],[504.0,0.0703],[519.0,0.0639],[539.0,0.0663],[511.0,0.0528],[535.0,0.0777],[507.0,0.0714],[506.0,0.0661],[502.0,0.0527],[525.0,0.053],[155.0,0.0413]],
+  3:[[531.0,-0.0565],[506.0,-0.1251],[501.0,-0.0736],[510.0,-0.0314],[508.0,-0.0484],[527.0,-0.07],[508.0,-0.0871],[549.0,-0.058],[509.0,-0.0143],[509.0,0.0051],[501.0,0.0077],[566.0,0.0207],[505.0,0.0184],[503.0,0.027],[518.0,-0.0019],[503.0,0.0159],[655.0,-0.0009],[503.0,0.0125],[607.0,0.0125],[510.0,0.0174],[523.0,0.0137],[617.0,0.0178],[505.0,0.0427],[504.0,-0.0017],[523.0,0.0393],[525.0,0.0152],[546.0,0.0319],[502.0,-0.031],[566.0,0.0071],[506.0,0.0141],[507.0,0.0209],[524.0,0.0262],[509.0,0.0272],[618.0,0.0319],[500.0,0.0526],[503.0,0.0582],[556.0,0.0409],[699.0,0.0027],[603.0,-0.0408],[560.0,0.0008],[563.0,0.0023],[537.0,-0.0189],[520.0,-0.0546],[505.0,-0.0206],[545.0,-0.0522],[504.0,-0.0697],[590.0,-0.0804],[508.0,-0.1357],[513.0,-0.0501],[559.0,-0.0463],[502.0,-0.0836],[518.0,-0.0342],[534.0,-0.0773],[520.0,-0.0656],[504.0,-0.0388],[507.0,-0.0544],[530.0,-0.0234],[502.0,-0.0154],[539.0,-0.0209],[503.0,0.0051],[563.0,-0.0005],[503.0,-0.0045],[530.0,-0.0043],[505.0,0.0175],[537.0,0.1055],[533.0,0.0622],[565.0,0.069],[521.0,0.0406],[525.0,0.0144],[601.0,-0.033],[501.0,-0.0257],[519.0,-0.0242],[574.0,-0.0294],[564.0,-0.0124],[501.0,-0.0108],[521.0,-0.0302],[583.0,-0.0093],[556.0,-0.0028],[581.0,-0.0027],[576.0,-0.005],[634.0,0.0018],[555.0,-0.0003],[546.0,-0.005],[534.0,0.0375],[535.0,0.0235],[501.0,0.0026],[514.0,0.0178],[517.0,0.0481],[512.0,-0.0022],[521.0,-0.0359],[539.0,-0.0519],[510.0,-0.0118],[521.0,0.0016],[566.0,-0.0126],[538.0,-0.0271],[514.0,-0.0036],[610.0,-0.0056],[505.0,-0.026],[513.0,0.0011],[505.0,-0.002],[535.0,0.016],[554.0,0.0949],[530.0,0.0361],[508.0,0.0011],[538.0,-0.0138],[579.0,-0.0195],[540.0,-0.0217],[523.0,-0.0087],[512.0,-0.0167],[613.0,-0.0133],[574.0,-0.0082],[528.0,-0.0089],[532.0,0.0],[503.0,-0.0088],[552.0,0.0202],[527.0,0.0054],[506.0,0.022],[574.0,-0.0045],[520.0,-0.0082],[532.0,0.0048],[552.0,-0.021],[541.0,-0.0201],[505.0,-0.0493],[502.0,0.0481],[536.0,0.0003],[527.0,0.0065],[535.0,0.0094],[504.0,0.0011],[615.0,-0.0016],[518.0,-0.0025],[567.0,-0.0081],[522.0,-0.0082],[549.0,-0.0094],[513.0,-0.0084],[521.0,-0.0027],[633.0,-0.0097],[520.0,-0.0088],[503.0,0.002],[548.0,0.0021],[524.0,-0.009],[534.0,-0.0056],[508.0,-0.0028],[545.0,-0.0003],[602.0,0.0045],[503.0,-0.0031],[563.0,0.0003],[518.0,0.0],[505.0,0.0028],[538.0,0.0008],[567.0,-0.0035],[539.0,-0.0056],[539.0,0.0],[502.0,0.0083],[516.0,0.0094],[610.0,-0.0033],[551.0,0.0013],[510.0,-0.007],[531.0,-0.0011],[563.0,0.0015],[329.0,0.0029]],
+  4:[[521.0,-0.0025],[507.0,-0.0096],[521.0,-0.0041],[558.0,-0.0018],[551.0,-0.0088],[510.0,0.0008],[503.0,-0.0097],[559.0,-0.0064],[538.0,-0.0104],[644.0,0.0],[501.0,-0.004],[626.0,-0.0059],[581.0,-0.0089],[589.0,-0.0029],[503.0,-0.0082],[514.0,-0.0028],[788.0,-0.0027],[541.0,0.0032],[530.0,-0.0038],[582.0,0.0056],[517.0,0.0041],[528.0,-0.0073],[500.0,-0.002],[563.0,-0.0008],[726.0,0.0006],[514.0,0.0022],[528.0,0.0],[671.0,-0.0013],[539.0,0.0008],[509.0,0.0025],[513.0,-0.0022],[514.0,-0.0081],[792.0,-0.004],[640.0,0.0],[525.0,-0.0079],[684.0,-0.0104],[521.0,-0.0049],[605.0,0.0002],[660.0,0.0004],[581.0,-0.0044],[580.0,-0.0079],[665.0,0.0006],[565.0,-0.0015],[512.0,0.0047],[654.0,0.0007],[503.0,-0.0054],[605.0,0.0002],[520.0,-0.006],[565.0,-0.001],[500.0,-0.006],[508.0,0.0006],[519.0,-0.005],[501.0,-0.002],[501.0,0.0006],[531.0,-0.0081],[572.0,-0.0025],[522.0,-0.0022],[564.0,0.0051],[553.0,0.0026],[553.0,-0.0052],[653.0,-0.0011],[518.0,0.0052],[509.0,-0.0067],[501.0,0.0043],[524.0,-0.006],[601.0,-0.0005],[504.0,-0.006],[507.0,-0.0101],[515.0,0.0053],[572.0,0.0055],[511.0,0.0022],[514.0,0.0025],[506.0,0.0102],[550.0,-0.0052],[572.0,-0.0015],[545.0,-0.0037],[513.0,0.002],[501.0,-0.0157],[544.0,0.0105],[500.0,-0.0009],[510.0,0.0087],[534.0,-0.0099],[504.0,-0.0014],[511.0,0.0014],[575.0,0.0084],[547.0,-0.0055],[500.0,-0.0006],[507.0,-0.0017],[508.0,0.0034],[525.0,-0.0008],[570.0,-0.0038],[518.0,-0.0022],[594.0,0.0026],[532.0,0.0038],[515.0,-0.003],[525.0,0.0003],[648.0,0.0004],[512.0,-0.0033],[554.0,-0.0005],[500.0,0.0071],[532.0,-0.0008],[520.0,-0.0014],[515.0,0.0044],[504.0,0.0048],[623.0,-0.0078],[533.0,0.0019],[509.0,0.0008],[658.0,0.0033],[608.0,-0.0024],[535.0,-0.0011],[553.0,0.0013],[525.0,0.0035],[514.0,-0.0008],[518.0,0.0022],[503.0,0.0057],[639.0,-0.0031],[263.0,-0.0164]],
+  5:[[618.0,0.0028],[622.0,-0.0005],[574.0,-0.003],[825.0,0.0005],[537.0,0.0035],[725.0,-0.0008],[729.0,0.0],[671.0,-0.0006],[512.0,0.0075],[551.0,0.0021],[556.0,-0.0015],[541.0,-0.0029],[605.0,0.0014],[529.0,0.0003],[589.0,-0.0024],[520.0,-0.0011],[519.0,-0.0019],[505.0,-0.0362],[503.0,-0.0017],[523.0,0.0],[525.0,-0.0022],[548.0,0.0005],[824.0,-0.004],[546.0,-0.0029],[879.0,-0.001],[509.0,0.0031],[519.0,0.0157],[536.0,-0.0027],[532.0,-0.0059],[526.0,-0.0005],[517.0,-0.0011],[518.0,0.0],[614.0,-0.0009],[567.0,-0.0076],[519.0,0.0011],[511.0,-0.0031],[536.0,-0.0003],[589.0,-0.0029],[506.0,0.0011],[521.0,0.0093],[599.0,-0.0052],[548.0,0.0031],[505.0,0.0074],[513.0,-0.0003],[529.0,0.0027],[545.0,0.0003],[506.0,0.0008],[525.0,0.0033],[501.0,0.0074],[609.0,0.003],[533.0,-0.0005],[556.0,0.0033],[513.0,0.005],[596.0,0.0038],[535.0,0.0045],[667.0,0.0015],[626.0,0.0018],[591.0,0.0029],[500.0,0.0083],[525.0,0.0033],[509.0,0.007],[525.0,0.0041],[567.0,0.005],[546.0,0.0029],[561.0,0.0051],[534.0,0.0008],[812.0,0.0002],[625.0,0.0002],[508.0,0.0028],[511.0,-0.0011],[513.0,0.0058],[523.0,0.0063],[512.0,-0.0022],[512.0,0.0039],[501.0,0.0009],[594.0,-0.0005],[574.0,0.0052],[511.0,0.0036],[557.0,0.0062],[504.0,0.0028],[550.0,0.0099],[731.0,0.0084],[528.0,0.0122],[559.0,0.0074],[755.0,0.0034],[511.0,0.0103],[631.0,0.0066],[501.0,0.0165],[532.0,0.0019],[538.0,0.0066],[513.0,0.0031],[594.0,0.0017],[551.0,-0.0003],[540.0,0.004],[511.0,0.0025],[520.0,0.0099],[501.0,0.008],[533.0,0.0032],[512.0,0.01],[578.0,0.0133],[526.0,-0.0081],[324.0,-0.0037]],
+  6:[[503.0,-0.004],[502.0,-0.008],[507.0,-0.0059],[513.0,-0.002],[537.0,-0.004],[525.0,-0.0022],[515.0,-0.0011],[509.0,0.0056],[509.0,-0.0095],[523.0,-0.0025],[646.0,0.0013],[603.0,0.0005],[637.0,-0.0063],[559.0,-0.0043],[587.0,-0.0068],[543.0,-0.0166],[511.0,-0.0036],[578.0,0.0119],[502.0,-0.0054],[532.0,-0.0059],[525.0,0.0041],[528.0,0.0078],[507.0,0.0039],[623.0,0.0117],[508.0,0.0093],[524.0,0.0038],[639.0,0.0087],[511.0,0.0304],[504.0,0.0025],[536.0,-0.0213],[616.0,-0.0248],[526.0,0.0139],[510.0,-0.0034],[533.0,0.0064],[548.0,-0.0357],[514.0,-0.0153],[599.0,-0.0052],[529.0,0.0049],[594.0,-0.0151],[526.0,-0.0125],[503.0,0.0026],[501.0,0.0088],[614.0,-0.0077],[525.0,-0.0044],[518.0,0.0014],[523.0,0.0033],[527.0,0.0041],[516.0,-0.0006],[500.0,0.0037],[539.0,0.0011],[503.0,-0.0074],[512.0,0.0008],[501.0,0.0296],[505.0,-0.0266],[511.0,-0.0042],[505.0,0.0071],[531.0,-0.0005],[500.0,-0.012],[542.0,0.0124],[518.0,0.0033],[529.0,0.0051],[538.0,0.0077],[586.0,0.0244],[541.0,0.0267],[534.0,-0.0433],[509.0,-0.0098],[515.0,-0.0003],[578.0,0.003],[577.0,0.0218],[525.0,-0.0084],[516.0,-0.0199],[514.0,-0.0028],[516.0,0.0224],[517.0,0.1028],[505.0,0.0696],[545.0,0.0491],[506.0,0.0845],[521.0,0.0587],[500.0,0.0742],[509.0,0.0056],[543.0,-0.0284],[577.0,-0.0807],[527.0,-0.0612],[505.0,-0.0045],[514.0,0.0017],[536.0,0.0045],[517.0,0.0077],[502.0,-0.0205],[527.0,0.0038],[546.0,0.0125],[527.0,0.0073],[540.0,0.0235],[503.0,0.0799],[508.0,0.0954],[513.0,-0.0086],[504.0,-0.0025],[552.0,-0.0111],[560.0,0.0355],[512.0,0.0022],[505.0,-0.0034],[536.0,-0.0003],[576.0,0.0102],[511.0,0.0151],[625.0,0.019],[505.0,0.0314],[558.0,0.0415],[525.0,0.0337],[502.0,0.0584],[507.0,0.0481],[503.0,-0.0077],[507.0,0.0],[525.0,0.0201],[522.0,0.0257],[504.0,0.0133],[507.0,0.007],[500.0,-0.0009],[549.0,0.0569],[523.0,0.033],[512.0,0.0998],[585.0,0.0171],[518.0,0.0403],[522.0,0.0479],[510.0,0.0512],[534.0,0.049],[517.0,0.0591],[508.0,0.0327],[504.0,0.0394],[519.0,0.0624],[501.0,0.0753],[515.0,0.0785],[517.0,0.0799],[503.0,0.0795],[500.0,0.0828],[521.0,0.0689],[524.0,0.0677],[514.0,0.0807],[506.0,0.0802],[511.0,0.0064],[502.0,-0.0646],[514.0,-0.0658],[506.0,-0.0773],[521.0,-0.1032],[539.0,-0.0904],[514.0,-0.1114],[503.0,-0.1212],[518.0,-0.0866],[505.0,-0.0345],[521.0,-0.0548],[503.0,-0.0812],[502.0,0.0],[516.0,-0.0587],[528.0,-0.0395],[537.0,-0.0561],[586.0,0.0334],[538.0,0.0544],[510.0,0.0062],[509.0,0.0641],[556.0,0.0699],[509.0,0.0931],[521.0,0.0663],[510.0,0.0762],[557.0,0.0602],[510.0,0.0876],[524.0,0.0145],[516.0,-0.0022],[507.0,-0.0222],[513.0,0.0114],[505.0,0.0588]],
+  7:[[509.0,0.0301],[523.0,-0.0106],[542.0,0.0329],[521.0,0.0384],[516.0,0.0379],[561.0,0.0275],[530.0,0.0113],[519.0,0.0165],[515.0,0.0805],[565.0,0.0898],[533.0,0.0831],[522.0,0.0758],[528.0,0.0714],[536.0,0.09],[515.0,0.0736],[501.0,0.1015],[504.0,0.0632],[502.0,0.0564],[508.0,0.0554],[503.0,0.0789],[510.0,0.075],[509.0,0.0726],[527.0,0.0274],[535.0,0.0406],[530.0,0.0593],[513.0,-0.0078],[560.0,-0.064],[508.0,-0.1027],[502.0,-0.1022],[502.0,-0.1034],[567.0,-0.0668],[501.0,-0.116],[502.0,-0.0876],[506.0,-0.0828],[564.0,-0.0866],[541.0,-0.062],[515.0,-0.0852],[530.0,-0.0711],[571.0,-0.08],[504.0,-0.0524],[522.0,-0.0572],[527.0,-0.0699],[506.0,-0.0424],[505.0,-0.045],[515.0,-0.1068],[523.0,-0.0322],[539.0,-0.0645],[522.0,-0.0727],[509.0,-0.0617],[504.0,-0.0643],[568.0,-0.0425],[503.0,-0.0574],[539.0,-0.0442],[647.0,-0.0729],[501.0,-0.0907],[510.0,-0.0879],[508.0,-0.0799],[505.0,-0.0331],[513.0,-0.0579],[529.0,-0.0899],[505.0,-0.0512],[564.0,-0.003],[578.0,0.0124],[535.0,0.0118],[502.0,-0.0384],[522.0,0.0044],[537.0,0.013],[563.0,0.0089],[522.0,0.0208],[576.0,0.0186],[736.0,0.032],[691.0,0.0525],[612.0,0.0119],[590.0,-0.0007],[662.0,0.0106],[503.0,0.0153],[543.0,0.0255],[570.0,0.0198],[618.0,0.0009],[552.0,0.0111],[540.0,0.0442],[612.0,0.0026],[507.0,0.106],[522.0,0.1399],[513.0,0.0554],[512.0,0.063],[604.0,0.0033],[580.0,0.0259],[502.0,-0.0458],[583.0,0.0341],[547.0,0.0585],[500.0,0.0148],[518.0,0.0602],[576.0,0.0134],[507.0,0.0116],[582.0,0.0415],[502.0,0.049],[510.0,0.049],[513.0,0.0442],[502.0,0.0456],[517.0,0.0426],[559.0,0.0066],[546.0,0.0296],[506.0,0.066],[576.0,0.0958],[520.0,0.0923],[501.0,0.0559],[513.0,0.0822],[550.0,0.0327],[501.0,0.0217],[526.0,0.0497],[653.0,0.0584],[507.0,0.0428],[527.0,0.0612],[554.0,0.072],[516.0,0.0185],[531.0,0.0627],[501.0,0.0191],[539.0,0.0413],[517.0,-0.0003],[520.0,0.0665],[504.0,0.0539],[509.0,0.1075],[533.0,0.1013],[558.0,0.0391],[556.0,0.0503],[507.0,0.0513],[503.0,-0.0011],[578.0,0.0314],[544.0,-0.0026],[536.0,-0.0509],[531.0,-0.0328],[514.0,-0.0289],[546.0,0.073],[505.0,0.0512],[517.0,-0.0351],[511.0,-0.0551],[501.0,0.0031],[524.0,0.039],[513.0,0.0747],[539.0,0.0647],[527.0,0.0361],[531.0,-0.0175],[541.0,-0.0266],[548.0,-0.025],[532.0,-0.0032],[518.0,0.0096],[505.0,-0.0158],[526.0,0.0014],[544.0,-0.001],[501.0,-0.008],[504.0,-0.0062],[520.0,-0.0066],[513.0,-0.0384],[513.0,-0.0462],[503.0,-0.0787],[547.0,-0.0677],[508.0,-0.1121],[502.0,-0.0973],[508.0,-0.0953],[501.0,-0.0916],[500.0,-0.07],[504.0,-0.0879],[518.0,-0.108],[504.0,-0.1091],[609.0,-0.054],[520.0,-0.1038],[510.0,-0.0865],[553.0,-0.1199],[517.0,-0.0682],[509.0,-0.0744],[565.0,-0.0412],[521.0,-0.06],[532.0,-0.061],[504.0,-0.0643],[524.0,-0.1174],[558.0,-0.0774],[536.0,-0.0939],[533.0,-0.0552],[508.0,-0.0796],[525.0,-0.077],[565.0,0.0134],[502.0,0.0594],[607.0,0.0536],[564.0,0.0738],[540.0,0.0254],[501.0,0.0111],[503.0,0.0074],[501.0,0.0285],[597.0,0.0366],[542.0,0.0126],[512.0,0.0212],[507.0,0.0358],[602.0,0.0066],[523.0,0.0325],[503.0,0.0111],[506.0,0.0124],[503.0,0.019],[563.0,0.0008],[596.0,0.0364],[504.0,0.0507],[515.0,0.0957],[557.0,0.0603],[548.0,0.0162],[572.0,-0.0272],[508.0,-0.0256],[503.0,-0.004],[503.0,0.0077],[567.0,0.0282],[518.0,0.0282],[664.0,0.0093],[879.0,0.0016],[537.0,0.025],[544.0,0.0139],[546.0,0.0042],[615.0,0.0012],[509.0,0.0255],[551.0,-0.0078],[588.0,0.0121],[540.0,0.0117],[519.0,0.0094],[509.0,0.0196],[276.0,0.0161]],
+  8:[[516.0,0.0194],[500.0,0.018],[532.0,-0.0124],[555.0,0.0334],[561.0,0.0484],[509.0,0.0794],[537.0,0.0503],[517.0,0.0202],[528.0,-0.0008],[518.0,0.0149],[507.0,0.0223],[586.0,0.0139],[551.0,0.0611],[593.0,0.0229],[534.0,0.0795],[513.0,0.0718],[510.0,0.0367],[510.0,0.0924],[592.0,0.0733],[558.0,0.0633],[521.0,0.0735],[520.0,0.0467],[548.0,0.0568],[576.0,0.0315],[627.0,0.01],[531.0,0.0275],[533.0,0.0922],[506.0,0.0974],[510.0,0.0695],[688.0,0.0524],[503.0,0.0855],[522.0,0.0722],[532.0,0.0609],[551.0,0.0599],[519.0,0.089],[531.0,0.0893],[515.0,0.0837],[510.0,0.0557],[533.0,0.0761],[504.0,0.092],[534.0,0.0985],[521.0,0.1129],[517.0,0.0647],[569.0,0.071],[539.0,0.0445],[513.0,0.0128],[512.0,0.0337],[500.0,0.0345],[505.0,0.0498],[501.0,0.0288],[502.0,0.0051],[521.0,-0.0952],[514.0,-0.1022],[545.0,-0.0715],[504.0,-0.118],[550.0,-0.0221],[501.0,-0.1751],[609.0,-0.0882],[504.0,-0.0906],[511.0,-0.0844],[526.0,-0.065],[521.0,-0.0842],[515.0,-0.0835],[503.0,-0.0565],[511.0,-0.0711],[515.0,-0.1085],[506.0,-0.0613],[514.0,-0.1208],[505.0,-0.0735],[543.0,-0.1132],[519.0,-0.0897],[506.0,-0.1118],[532.0,-0.0586],[502.0,-0.037],[534.0,-0.0952],[542.0,-0.0941],[533.0,-0.0972],[504.0,-0.0905],[531.0,-0.0355],[507.0,-0.0384],[506.0,-0.0636],[537.0,-0.0136],[511.0,0.0517],[507.0,0.06],[547.0,0.051],[513.0,0.0858],[511.0,0.0803],[666.0,0.0348],[503.0,0.0807],[540.0,0.0563],[507.0,0.0583],[510.0,0.0596],[502.0,0.0888],[531.0,0.0613],[501.0,0.0873],[513.0,0.0463],[504.0,0.0377],[522.0,0.0616],[530.0,0.0706],[523.0,0.0265],[506.0,-0.0119],[502.0,-0.0418],[509.0,-0.0393],[539.0,-0.027],[523.0,-0.0593],[501.0,-0.0502],[513.0,-0.0708],[550.0,-0.0372],[566.0,-0.0656],[504.0,-0.0516],[511.0,-0.0635],[509.0,-0.0949],[522.0,-0.0594],[515.0,-0.0721],[554.0,-0.0526],[506.0,-0.099],[509.0,-0.0774],[521.0,-0.0793],[507.0,-0.0648],[588.0,-0.0666],[512.0,-0.043],[501.0,-0.0852],[510.0,-0.0742],[559.0,-0.0593],[729.0,-0.0539],[622.0,-0.0517],[507.0,-0.1058],[525.0,-0.0645],[514.0,-0.0164],[501.0,-0.0168],[560.0,-0.0102],[541.0,-0.0248],[557.0,0.0018],[529.0,-0.0219],[654.0,0.0046],[510.0,-0.0123],[537.0,0.0176],[514.0,-0.0147],[531.0,-0.0231],[537.0,-0.0141],[570.0,-0.0416],[541.0,-0.062],[614.0,-0.0249],[506.0,-0.0186],[547.0,-0.0248],[504.0,-0.0187],[502.0,-0.0017],[532.0,0.0059],[504.0,-0.0159],[553.0,-0.0201],[530.0,-0.0383],[909.0,-0.0148],[547.0,-0.0243],[577.0,-0.0059],[517.0,-0.0113],[553.0,-0.0114],[500.0,-0.0208],[501.0,-0.0066],[537.0,-0.0082],[573.0,-0.006],[506.0,-0.0265],[512.0,-0.017],[565.0,-0.024],[503.0,0.0091],[509.0,-0.0008],[504.0,-0.0513],[506.0,0.0313],[503.0,-0.0536],[556.0,0.0118],[506.0,-0.0497],[518.0,0.0124],[515.0,-0.0214],[502.0,-0.0344],[509.0,-0.0006],[514.0,-0.0111],[539.0,-0.008],[504.0,0.0564],[509.0,0.0025],[532.0,0.0596],[531.0,0.0409],[506.0,0.0223],[528.0,-0.003],[508.0,-0.0202],[548.0,0.0065],[545.0,0.0034],[534.0,-0.0257],[504.0,0.0195],[523.0,0.0014],[502.0,0.0011],[578.0,0.0151],[651.0,0.0053],[589.0,0.0095],[538.0,0.0114],[514.0,-0.0203],[502.0,-0.0472],[542.0,-0.0594],[515.0,-0.0424],[538.0,-0.0419],[511.0,-0.0461],[510.0,-0.0562],[520.0,0.0066],[501.0,0.0447],[529.0,0.0273],[528.0,0.047],[552.0,-0.0067],[533.0,0.0075],[506.0,-0.0102],[529.0,-0.0216],[501.0,-0.0188],[512.0,-0.0017],[528.0,0.0111],[507.0,0.0163],[534.0,-0.007],[611.0,0.0103],[505.0,-0.0495],[525.0,-0.0046],[513.0,-0.0028],[511.0,-0.0221],[534.0,-0.0787],[571.0,-0.06],[534.0,-0.0601],[510.0,-0.0465],[560.0,-0.0687],[538.0,-0.1057],[511.0,-0.0746],[529.0,-0.0043],[522.0,0.0219],[508.0,0.0169],[509.0,0.0478],[510.0,0.0686],[536.0,0.0682],[553.0,0.0662],[581.0,0.0546],[541.0,0.0695],[548.0,0.0498],[532.0,0.069],[330.0,0.0633]],
+  9:[[512.0,0.0558],[515.0,0.0888],[505.0,0.0801],[533.0,0.0566],[546.0,0.0646],[507.0,0.0845],[522.0,0.0457],[512.0,0.0385],[580.0,0.0244],[556.0,0.0028],[518.0,0.0207],[504.0,0.0738],[509.0,0.1138],[501.0,0.0924],[508.0,0.0411],[587.0,0.001],[565.0,-0.0177],[534.0,0.008],[505.0,-0.0136],[516.0,-0.0216],[524.0,0.0065],[504.0,0.0065],[650.0,-0.0473],[523.0,-0.092],[520.0,-0.0594],[568.0,-0.05],[504.0,-0.0596],[538.0,-0.0085],[503.0,0.025],[554.0,-0.0054],[529.0,-0.0092],[525.0,0.0131],[507.0,-0.0003],[523.0,-0.0066],[508.0,0.0025],[556.0,-0.0069],[540.0,-0.0175],[535.0,-0.0192],[524.0,-0.0213],[506.0,-0.0376],[525.0,0.0033],[561.0,-0.0089],[514.0,0.0597],[502.0,-0.0698],[512.0,-0.0151],[500.0,-0.0936],[512.0,-0.0676],[599.0,-0.0639],[513.0,-0.0825],[501.0,-0.069],[531.0,0.025],[574.0,-0.0194],[521.0,0.0091],[512.0,0.0067],[525.0,0.0035],[559.0,-0.0128],[531.0,-0.0261],[501.0,-0.0707],[528.0,-0.0695],[530.0,-0.0541],[501.0,-0.0803],[510.0,0.0493],[549.0,0.0042],[584.0,-0.0144],[545.0,-0.0094],[501.0,0.0037],[506.0,-0.0175],[505.0,-0.0192],[515.0,-0.0169],[500.0,0.026],[506.0,-0.0079],[540.0,-0.1473],[502.0,0.0293],[505.0,-0.067],[509.0,-0.0629],[519.0,-0.0782],[517.0,-0.0193],[523.0,-0.0055],[515.0,-0.0003],[526.0,0.0777],[511.0,0.0867],[606.0,0.0641],[501.0,0.0299],[502.0,-0.0136],[501.0,-0.0314],[604.0,-0.0504],[501.0,-0.0345],[675.0,0.0184],[522.0,0.0613],[502.0,0.0165],[541.0,0.028],[516.0,0.0349],[505.0,0.0685],[507.0,0.0262],[501.0,0.0313],[543.0,0.0174],[523.0,-0.0066],[502.0,0.0587],[538.0,-0.0972],[508.0,-0.0335],[529.0,-0.0103],[503.0,0.0173],[504.0,-0.0153],[519.0,0.005],[504.0,0.006],[544.0,0.0349],[551.0,0.0833],[519.0,-0.0352],[508.0,-0.0146],[517.0,0.0431],[553.0,0.0819],[577.0,0.0612],[526.0,0.0654],[515.0,0.0752],[516.0,0.054],[548.0,0.0806],[851.0,0.076],[514.0,0.0495],[501.0,-0.1159],[507.0,-0.0997],[510.0,-0.0754],[503.0,-0.0509],[501.0,-0.0841],[510.0,-0.0723],[642.0,-0.0695],[519.0,-0.0655],[512.0,-0.0776],[504.0,-0.1224],[501.0,-0.1477],[511.0,-0.1515],[508.0,-0.038],[502.0,-0.0279],[525.0,0.0139],[501.0,0.0103],[500.0,0.0654],[509.0,0.1033],[540.0,0.0381],[519.0,0.0481],[503.0,0.0765],[593.0,0.0518],[518.0,0.0789],[550.0,0.0623],[514.0,0.0247],[505.0,-0.0226],[542.0,-0.0826],[541.0,0.009],[588.0,-0.0136],[553.0,-0.0111],[555.0,-0.0098],[583.0,0.0061],[837.0,0.0137],[514.0,0.0239],[505.0,0.0192],[502.0,0.0088],[503.0,-0.0043],[502.0,0.0],[527.0,0.0054],[532.0,-0.004],[524.0,-0.0052],[508.0,-0.0011],[514.0,-0.0072],[508.0,-0.0059],[520.0,0.0206],[509.0,-0.0036],[556.0,-0.0136],[566.0,0.0035],[509.0,0.0048],[510.0,-0.0025],[563.0,-0.0091],[500.0,0.0223],[540.0,-0.0082],[523.0,-0.0003],[512.0,0.0036],[504.0,0.0354],[521.0,0.006],[513.0,-0.0136],[1306.0,-0.0105],[511.0,-0.026],[518.0,-0.0099],[500.0,-0.0014],[520.0,-0.0063],[510.0,-0.0025],[586.0,-0.0049],[531.0,-0.0051],[734.0,-0.0016],[628.0,-0.0043],[568.0,-0.0005],[518.0,-0.0014],[596.0,-0.0024],[536.0,0.024],[542.0,0.0076],[514.0,-0.0247],[505.0,0.0023],[519.0,-0.0052],[506.0,-0.0025],[540.0,-0.004],[733.0,-0.0131],[636.0,-0.0002],[643.0,0.0138],[524.0,-0.0325],[757.0,-0.0145],[558.0,-0.0092],[619.0,-0.0065],[618.0,-0.0012],[515.0,0.0072],[501.0,-0.0148],[519.0,-0.0083],[505.0,0.0091],[533.0,-0.0239],[518.0,-0.0105],[510.0,-0.0084],[698.0,-0.018],[529.0,-0.0124],[504.0,-0.0085],[583.0,-0.0054],[503.0,-0.0034],[506.0,-0.0127],[505.0,-0.011],[529.0,-0.0108],[685.0,-0.0094],[691.0,-0.0095],[530.0,-0.0073],[518.0,-0.0099],[531.0,-0.0094],[617.0,-0.0113],[513.0,-0.0056],[530.0,-0.0059],[509.0,-0.0095],[522.0,-0.0077],[693.0,0.0113],[530.0,-0.0213],[504.0,-0.0165],[602.0,-0.0024],[506.0,0.0003],[634.0,-0.0101],[526.0,-0.0041],[519.0,-0.0077],[1029.0,-0.0025],[511.0,-0.0025],[606.0,-0.0031],[511.0,-0.0022],[547.0,0.0104],[539.0,0.0032],[555.0,-0.0162],[513.0,0.0081],[500.0,-0.0034],[525.0,0.0016],[533.0,-0.0086],[505.0,-0.0085],[505.0,0.0034],[604.0,0.0592],[536.0,0.0344],[563.0,0.0526],[515.0,0.0655],[522.0,0.0099],[543.0,0.0095],[511.0,-0.0008],[518.0,0.0234],[625.0,-0.0025],[514.0,-0.0167],[522.0,-0.0115],[556.0,-0.0244],[506.0,-0.0226],[525.0,-0.0093],[539.0,-0.0103],[504.0,-0.0017],[529.0,-0.0062],[514.0,-0.0539],[512.0,0.0285],[523.0,-0.0158],[556.0,-0.0157],[826.0,0.0126],[741.0,0.0058],[525.0,0.0182],[594.0,0.0065],[507.0,0.0299],[601.0,-0.0052],[692.0,0.0021],[512.0,-0.0059],[503.0,-0.0074],[510.0,-0.0067],[548.0,0.0169],[511.0,0.0123],[673.0,-0.0144],[614.0,-0.0258],[515.0,-0.0175],[687.0,-0.0102],[514.0,-0.0128],[755.0,0.0025],[514.0,-0.0122],[521.0,0.0132],[502.0,0.0043],[443.0,-0.0197]],
+  10:[[517.0,0.0003],[532.0,0.0054],[522.0,0.0162],[551.0,0.0169],[503.0,0.0193],[503.0,0.0142],[545.0,0.0301],[812.0,0.0079],[530.0,0.0216],[665.0,0.0217],[551.0,-0.001],[509.0,-0.0247],[521.0,0.0011],[521.0,0.0611],[517.0,0.05],[500.0,0.0337],[628.0,0.0198],[514.0,0.0451],[578.0,0.0086],[568.0,0.0131],[519.0,-0.0022],[549.0,-0.0208],[525.0,0.0329],[515.0,0.0078],[509.0,0.0152],[618.0,-0.0086],[505.0,0.0272],[502.0,0.041],[550.0,-0.0127],[514.0,0.0247],[656.0,-0.0035],[502.0,0.0455],[728.0,0.0098],[570.0,0.0105],[550.0,0.0021],[609.0,-0.0542],[574.0,-0.0844],[510.0,-0.0745],[545.0,-0.0674],[508.0,0.0236],[515.0,0.0527],[554.0,0.0258],[526.0,0.0016],[523.0,0.0341],[508.0,-0.0146],[530.0,-0.0906],[504.0,-0.095],[505.0,-0.0628],[536.0,0.024],[512.0,0.0187],[510.0,0.0073],[518.0,0.0477],[525.0,0.021],[504.0,0.0062],[607.0,-0.0174],[504.0,-0.0184],[506.0,0.0138],[544.0,-0.0163],[509.0,-0.0112],[509.0,0.0225],[503.0,0.0383],[506.0,0.048],[539.0,0.0032],[565.0,-0.0169],[587.0,0.0489],[513.0,0.0763],[525.0,0.0778],[527.0,0.0092],[512.0,-0.0114],[517.0,0.0257],[545.0,0.0244],[509.0,-0.0255],[505.0,-0.0209],[527.0,-0.0442],[503.0,-0.0392],[522.0,-0.0405],[563.0,-0.0518],[517.0,-0.0354],[504.0,0.0133],[510.0,-0.0339],[604.0,-0.0296],[511.0,0.0307],[505.0,0.0062],[604.0,-0.0315],[501.0,-0.0205],[547.0,0.0039],[515.0,0.02],[517.0,0.0017],[503.0,-0.0133],[554.0,-0.0103],[660.0,0.0015],[542.0,0.0177],[656.0,-0.0017],[509.0,0.0048],[508.0,0.0059],[516.0,0.0111],[692.0,0.0068],[517.0,0.0058],[561.0,-0.0079],[617.0,-0.0266],[509.0,0.0031],[525.0,0.0367],[560.0,0.0179],[501.0,0.0125],[549.0,-0.0229],[542.0,-0.0069],[532.0,0.0046],[512.0,0.0167],[585.0,-0.0063],[542.0,-0.0005],[641.0,0.0067],[544.0,0.0055],[518.0,0.0058],[614.0,0.0047],[508.0,0.0124],[648.0,0.0064],[515.0,-0.0019],[518.0,0.008],[501.0,0.0168],[516.0,0.0161],[542.0,-0.0211],[501.0,0.0479],[501.0,-0.0268],[564.0,0.0066],[643.0,0.0167],[555.0,0.016],[523.0,-0.0175],[530.0,0.0213],[527.0,0.0258],[512.0,-0.0045],[507.0,-0.0175],[527.0,0.0171],[514.0,-0.0267],[533.0,0.0397],[502.0,0.0242],[505.0,0.0014],[500.0,-0.0151],[508.0,-0.0011],[503.0,-0.017],[501.0,0.0014],[525.0,0.0308],[539.0,0.004],[504.0,0.0357],[511.0,0.0087],[513.0,0.0039],[543.0,0.0253],[510.0,0.0151],[505.0,-0.0384],[576.0,0.0007],[528.0,-0.0216],[569.0,0.0214],[556.0,0.056],[520.0,0.0651],[539.0,0.0697],[569.0,0.0668],[516.0,0.0504],[505.0,0.0074],[531.0,0.059],[537.0,0.0207],[534.0,0.0332],[503.0,-0.0227],[506.0,0.0409],[356.0,0.017]],
+  11:[[633.0,0.0226],[514.0,0.0523],[510.0,-0.0078],[542.0,-0.0116],[514.0,-0.0242],[503.0,-0.0494],[515.0,-0.0244],[517.0,-0.021],[508.0,-0.0368],[505.0,0.0105],[513.0,-0.0189],[501.0,0.0282],[501.0,-0.0017],[508.0,0.0202],[533.0,0.0131],[505.0,0.0402],[661.0,0.0246],[501.0,-0.0334],[507.0,0.0028],[509.0,-0.0691],[530.0,-0.0377],[524.0,-0.0289],[534.0,0.0409],[510.0,-0.0042],[709.0,-0.0125],[578.0,0.0181],[559.0,0.0056],[508.0,0.0552],[578.0,0.0306],[576.0,0.0045],[568.0,0.0227],[526.0,-0.0005],[509.0,0.0384],[506.0,0.0014],[501.0,0.0262],[506.0,0.0229],[501.0,0.0037],[507.0,0.0163],[527.0,-0.0073],[502.0,0.0071],[533.0,0.0027],[535.0,0.0123],[547.0,-0.0026],[520.0,0.0214],[551.0,0.0218],[525.0,0.0155],[559.0,0.0105],[500.0,0.0251],[526.0,0.0312],[522.0,0.0301],[523.0,0.0232],[632.0,0.0113],[521.0,0.0143],[516.0,0.0111],[540.0,0.014],[567.0,0.0146],[511.0,0.0291],[535.0,-0.0019],[749.0,0.0233],[527.0,0.019],[513.0,0.0415],[534.0,0.0201],[605.0,0.0437],[539.0,0.008],[714.0,0.01],[606.0,0.0203],[584.0,0.0504],[510.0,0.0448],[513.0,0.0467],[564.0,0.0598],[528.0,0.0701],[570.0,0.082],[554.0,0.0773],[658.0,0.0865],[504.0,0.1026],[521.0,0.0924],[528.0,0.092],[524.0,0.0815],[503.0,0.076],[507.0,0.0882],[528.0,0.0563],[560.0,0.0449],[507.0,0.0197],[509.0,0.0227],[552.0,-0.0225],[551.0,-0.0088],[503.0,-0.0445],[537.0,-0.0888],[551.0,-0.0863],[513.0,-0.0626],[543.0,-0.0581],[510.0,-0.0589],[500.0,-0.054],[688.0,-0.0646],[666.0,-0.0341],[626.0,0.0146],[512.0,0.046],[503.0,0.0514],[526.0,0.0402],[714.0,0.0086],[538.0,-0.0019],[516.0,-0.0205],[528.0,-0.0043],[589.0,-0.0056],[570.0,-0.0045],[529.0,-0.0081],[521.0,-0.017],[541.0,-0.0079],[545.0,0.0102],[505.0,-0.0091],[559.0,-0.0074],[514.0,-0.035],[514.0,-0.0533],[534.0,-0.0516],[514.0,-0.0614],[505.0,-0.0288],[511.0,-0.0467],[751.0,-0.0367],[514.0,-0.0175],[522.0,-0.0296],[516.0,-0.0022],[622.0,-0.0037],[519.0,-0.0028],[530.0,-0.0159],[512.0,-0.0427],[512.0,-0.0215],[525.0,-0.0261],[500.0,-0.0291],[529.0,-0.0259],[507.0,0.0688],[503.0,0.0429],[508.0,0.0652],[502.0,0.0492],[509.0,0.0693],[531.0,0.1161],[506.0,0.0635],[509.0,0.0612],[505.0,0.0544],[507.0,0.0453],[514.0,0.0426],[504.0,0.0601],[502.0,0.0791],[526.0,0.0451],[522.0,0.0624],[600.0,0.0278],[548.0,0.0229],[521.0,0.003],[586.0,0.0212],[794.0,0.0563],[548.0,0.0806],[520.0,0.08],[530.0,0.0714],[644.0,0.0502],[561.0,0.0756],[588.0,0.0602],[505.0,0.0707],[551.0,0.0752],[509.0,0.0435],[503.0,-0.0634],[510.0,-0.0421],[535.0,-0.0593],[501.0,-0.0767],[504.0,-0.051],[713.0,-0.0683],[612.0,-0.0595],[517.0,-0.0816],[506.0,-0.0545],[536.0,-0.0509],[541.0,-0.0647],[582.0,-0.0604],[512.0,-0.0649],[500.0,-0.0674],[538.0,-0.0716],[544.0,-0.0662],[518.0,-0.0604],[506.0,-0.0206],[516.0,-0.026],[649.0,-0.0454],[570.0,-0.0276],[514.0,-0.0345],[502.0,-0.0668],[563.0,-0.0682],[600.0,-0.0174],[507.0,-0.0208],[535.0,-0.0904],[501.0,0.0063],[505.0,-0.0979],[507.0,0.013],[506.0,-0.0773],[504.0,-0.0692],[518.0,-0.0706],[503.0,-0.0941],[501.0,-0.0847],[516.0,-0.0587],[561.0,-0.0209],[509.0,-0.0017],[574.0,0.0853],[558.0,0.0712],[509.0,0.0583],[530.0,0.0588],[504.0,0.0507],[505.0,0.026],[113.0,-0.0006]],
+  12:[[564.0,0.0208],[523.0,0.0371],[533.0,0.0678],[500.0,0.0814],[509.0,0.0881],[505.0,0.1242],[615.0,0.0327],[552.0,0.0018],[500.0,0.0745],[526.0,0.1403],[532.0,0.1078],[563.0,0.097],[679.0,0.118],[504.0,0.1511],[528.0,0.0623],[521.0,0.1011],[505.0,0.1315],[555.0,0.1148],[535.0,0.0441],[504.0,0.0045],[512.0,0.0],[549.0,0.0094],[503.0,-0.0085],[614.0,-0.0338],[517.0,-0.1057],[558.0,-0.0694],[500.0,-0.0823],[519.0,-0.0956],[512.0,-0.0884],[516.0,-0.0675],[506.0,-0.0683],[521.0,-0.0819],[504.0,-0.0649],[514.0,-0.0167],[519.0,-0.057],[506.0,-0.046],[507.0,-0.0795],[503.0,-0.0753],[523.0,-0.0284],[503.0,-0.0349],[531.0,-0.0062],[604.0,-0.0121],[558.0,-0.0466],[572.0,-0.0192],[500.0,0.018],[521.0,-0.0176],[514.0,-0.0225],[589.0,0.0022],[505.0,-0.0181],[553.0,-0.0116],[511.0,-0.0464],[514.0,-0.0153],[500.0,-0.0154],[504.0,-0.013],[546.0,-0.011],[519.0,-0.008],[600.0,-0.0024],[505.0,-0.019],[520.0,-0.0212],[672.0,-0.0176],[540.0,-0.014],[666.0,-0.0139],[546.0,-0.0037],[501.0,-0.0217],[534.0,-0.0043],[508.0,-0.0045],[525.0,-0.0275],[502.0,-0.0356],[515.0,-0.0255],[523.0,-0.012],[516.0,-0.005],[534.0,-0.0425],[501.0,-0.0219],[510.0,0.0423],[508.0,-0.0382],[513.0,-0.0147],[516.0,-0.0504],[508.0,-0.02],[517.0,-0.0061],[509.0,-0.0216],[507.0,-0.0104],[551.0,-0.0158],[509.0,0.0264],[517.0,-0.0442],[507.0,0.0076],[556.0,-0.0332],[586.0,-0.0176],[506.0,0.0234],[520.0,-0.0442],[621.0,-0.0262],[514.0,-0.0208],[503.0,-0.0435],[525.0,0.0008],[549.0,-0.0276],[519.0,-0.022],[530.0,-0.0154],[504.0,-0.017],[502.0,-0.0009],[526.0,-0.0041],[534.0,-0.008],[513.0,0.0014],[505.0,-0.0025],[511.0,-0.0313],[518.0,-0.0003],[522.0,0.0074],[514.0,-0.0444],[522.0,-0.0194],[528.0,-0.0065],[593.0,0.0091],[574.0,-0.0393],[535.0,-0.0072],[616.0,-0.0218],[525.0,-0.0141],[524.0,-0.0046],[614.0,-0.0014],[524.0,-0.0155],[709.0,-0.0153],[508.0,-0.0048],[503.0,-0.0068],[500.0,0.0234],[504.0,0.0708],[504.0,0.064],[513.0,0.0387],[503.0,0.0256],[566.0,0.0323],[511.0,0.0006],[531.0,0.0013],[515.0,-0.0039],[753.0,-0.0032],[516.0,0.003],[517.0,0.0196],[531.0,-0.0207],[505.0,-0.056],[503.0,0.0383],[514.0,-0.062],[545.0,0.042],[503.0,0.0647],[507.0,0.1019],[550.0,0.042],[504.0,0.0244],[517.0,-0.0218],[501.0,-0.0628],[537.0,-0.0386],[509.0,-0.0309],[561.0,-0.0441],[535.0,-0.0392],[505.0,-0.0769],[617.0,-0.0396],[572.0,-0.0377],[535.0,-0.0459],[517.0,-0.0594],[534.0,-0.0837],[516.0,-0.0584],[510.0,-0.1048],[607.0,-0.0532],[561.0,-0.0547],[527.0,-0.0542],[540.0,-0.055],[535.0,-0.0724],[501.0,-0.0448],[519.0,-0.0421],[549.0,-0.0799],[520.0,-0.0525],[554.0,-0.0753],[503.0,-0.1023],[537.0,-0.0689],[524.0,-0.0625],[628.0,-0.0555],[510.0,-0.0367],[558.0,-0.0046],[510.0,0.0],[613.0,0.0009],[574.0,0.0007],[565.0,0.0025],[538.0,-0.0013],[506.0,-0.002],[777.0,0.0015],[501.0,-0.0009],[502.0,0.0043],[507.0,0.0051],[603.0,-0.0024],[624.0,-0.0002],[511.0,0.0],[519.0,0.0088],[637.0,-0.0036],[563.0,-0.003],[516.0,0.0006],[531.0,0.0024],[535.0,0.0043],[558.0,-0.0013],[526.0,0.0027],[537.0,0.0032],[508.0,0.0059],[562.0,-0.0018],[540.0,0.0106],[562.0,0.0272],[501.0,-0.0165],[563.0,-0.0216],[538.0,0.0048],[538.0,0.004],[519.0,0.0006],[530.0,0.0027],[534.0,0.0043],[508.0,-0.002],[558.0,0.0018],[574.0,-0.001],[648.0,-0.0004],[536.0,-0.0027],[523.0,0.003],[564.0,-0.0018],[525.0,0.0049],[591.0,-0.0022],[592.0,0.001],[533.0,0.0051],[548.0,-0.0008],[538.0,-0.0008],[509.0,0.0025],[1048.0,0.001],[501.0,-0.0009],[615.0,0.0016],[538.0,0.0024],[522.0,0.0005],[509.0,-0.0014],[501.0,0.0071],[507.0,-0.009],[580.0,0.0059],[722.0,0.0024],[968.0,0.0015],[705.0,0.0006],[567.0,0.0015],[585.0,0.0029],[621.0,-0.0002],[523.0,0.0011],[680.0,0.0008],[501.0,0.0074],[522.0,0.0008],[533.0,0.0046],[524.0,-0.0003],[1140.0,0.0019],[510.0,0.0064],[551.0,0.0044],[533.0,-0.0016],[507.0,0.011],[524.0,0.0136],[549.0,0.0068],[519.0,0.0058],[512.0,0.0192],[524.0,0.0008],[611.0,0.0152],[527.0,0.0087],[613.0,-0.0142],[503.0,-0.0009],[525.0,0.0076],[504.0,0.0244],[567.0,0.0176],[516.0,0.0294],[502.0,0.0401],[523.0,0.0634],[624.0,0.0524],[508.0,0.0892],[504.0,0.0275],[560.0,0.0419],[534.0,-0.0102],[534.0,0.0062],[529.0,-0.0014],[551.0,0.0005],[810.0,0.0002],[554.0,0.0064],[551.0,-0.0023],[555.0,0.0046],[515.0,0.0031],[997.0,0.0026],[560.0,0.0038],[544.0,0.0029],[500.0,0.0094],[504.0,0.0034],[513.0,0.0086],[595.0,0.0115],[590.0,0.0153],[518.0,0.0102],[523.0,0.0052],[526.0,-0.0147],[611.0,-0.0009],[706.0,0.0061],[517.0,0.0061],[505.0,0.0028],[558.0,0.0059],[508.0,0.0028],[532.0,0.0054],[518.0,0.0085],[502.0,0.0168],[519.0,0.0253],[514.0,0.0592],[505.0,-0.0082],[538.0,0.0536],[507.0,-0.0166],[505.0,-0.0249],[524.0,0.0371],[508.0,-0.0129],[514.0,0.0147],[508.0,0.002],[598.0,0.011],[368.0,-0.0006]],
+  13:[[551.0,0.0075],[509.0,0.0014],[503.0,0.0023],[522.0,0.0104],[503.0,0.0111],[528.0,0.0092],[512.0,0.0193],[508.0,0.0082],[542.0,0.0185],[528.0,0.0189],[519.0,0.0259],[541.0,0.0367],[516.0,0.0296],[505.0,0.0192],[506.0,0.0491],[533.0,0.0276],[519.0,0.0369],[513.0,0.0471],[505.0,0.0328],[532.0,0.0035],[545.0,-0.0021],[524.0,-0.0022],[503.0,-0.0045],[678.0,-0.0006],[504.0,0.002],[535.0,0.0024],[529.0,0.0008],[511.0,0.0064],[586.0,-0.0022],[522.0,0.0036],[529.0,0.0197],[505.0,0.0263],[533.0,-0.0265],[1065.0,-0.0007],[523.0,0.0107],[596.0,0.0077],[540.0,0.0172],[503.0,0.0179],[534.0,0.0142],[612.0,0.0346],[511.0,0.0601],[500.0,0.0377],[520.0,0.075],[510.0,0.0499],[529.0,0.0813],[526.0,0.0321],[606.0,0.0512],[548.0,0.0755],[506.0,0.0677],[549.0,0.084],[718.0,0.038],[504.0,0.0746],[525.0,0.0754],[553.0,0.0682],[502.0,0.0726],[502.0,0.0524],[525.0,0.0718],[502.0,0.0916],[511.0,0.0738],[540.0,0.0924],[532.0,0.0872],[506.0,0.0475],[514.0,0.0959],[514.0,0.0894],[503.0,0.0837],[508.0,0.0829],[508.0,0.0972],[522.0,0.0695],[501.0,0.0916],[634.0,0.0924],[506.0,0.1054],[511.0,0.0771],[555.0,0.0891],[501.0,0.0975],[507.0,0.0798],[501.0,0.0884],[518.0,0.0843],[516.0,0.0856],[512.0,0.0748],[502.0,0.0791],[526.0,0.1223],[512.0,0.0555],[502.0,0.0655],[512.0,0.1146],[510.0,0.0759],[524.0,-0.036],[520.0,-0.08],[507.0,-0.1074],[503.0,-0.0864],[506.0,-0.0948],[527.0,-0.09],[530.0,-0.056],[502.0,-0.0685],[682.0,-0.0578],[698.0,-0.0424],[536.0,-0.0426],[584.0,-0.0602],[542.0,-0.0567],[518.0,-0.1095],[502.0,-0.0802],[579.0,-0.0583],[557.0,-0.0759],[528.0,-0.0707],[525.0,-0.0798],[553.0,-0.0723],[516.0,-0.108],[508.0,-0.081],[514.0,-0.0514],[529.0,-0.0894],[526.0,-0.0958],[507.0,-0.0992],[501.0,-0.0656],[526.0,-0.0715],[541.0,-0.0903],[506.0,-0.0509],[505.0,-0.0345],[542.0,-0.0859],[539.0,-0.083],[506.0,-0.0771],[502.0,-0.0834],[589.0,-0.0631],[759.0,-0.0711],[539.0,-0.0585],[562.0,-0.0462],[546.0,-0.039],[514.0,-0.0225],[90.0,-0.0297]],
+};
+
+
+function loadScore(km,elev){return km+elev/10}
+const pfx=[0]; STAGES.forEach((s,i)=>pfx.push(pfx[i]+loadScore(s.km,s.elev)));
+function rngLoad(a,b){return pfx[b]-pfx[a]}
+function findOptimal(nDays){
+  if(nDays>=N) return Array.from({length:N-1},(_,i)=>i+1);
+  if(nDays<=1) return [];
+  const tgt=pfx[N]/nDays; let bV=Infinity, best=[];
+  function go(pos,acc,d){
+    if(d===nDays-1){
+      const cuts=[0,...acc,N]; let ss=0;
+      for(let i=0;i<cuts.length-1;i++) ss+=(rngLoad(cuts[i],cuts[i+1])-tgt)**2;
+      if(ss<bV){bV=ss;best=[...acc]} return;
+    }
+    for(let i=pos;i<=N-(nDays-1-d);i++){acc.push(i);go(i+1,acc,d+1);acc.pop()}
+  }
+  go(1,[],0);
+  return best.map(b=>STAGES[b-1].id);
+}
+const PRESETS={};
+for(let n=3;n<=6;n++) PRESETS[n+' giorni']=findOptimal(n);
+PRESETS['Reset']=[];
+
+// === TIME LIMIT & HELPERS ===
+const TIME_LIMIT=145; // ore dal via (regolamento)
+const BASE_DATE=new Date(2026,5,20); // 20 giugno 2026
+
+function stageRest(id){return state.stageRests[id]||0}
+
+// Calcola l'ora di ripartenza per un break di giornata (elapsed da start)
+function computeBreakDep(stageId,arrElapsed){
+  const bd=state.breakDepartures[stageId];
+  if(bd){
+    const parsed=parseClockToElapsed(bd,arrElapsed+0.5);
+    if(parsed!==null&&parsed>arrElapsed) return parsed;
+  }
+  // Default: defaultDepartureHour del mattino successivo
+  const startFrac=state.startHour+state.startMinute/60;
+  const arrAbsH=arrElapsed+startFrac;
+  const arrHourOfDay=arrAbsH%24;
+  // Se arrivo è già oltre l'ora di ripartenza, vai al giorno dopo; altrimenti stesso giorno solare
+  const baseDay=Math.floor(arrAbsH/24);
+  let depAbsH=baseDay*24+state.defaultDepartureHour;
+  // Garantisce almeno 2.5h di riposo e che si riparta dopo l'arrivo
+  if(depAbsH<arrAbsH+2.5) depAbsH=(baseDay+1)*24+state.defaultDepartureHour;
+  return depAbsH-startFrac;
+}
+
+// stageRests ora in MINUTI; stageRest() converte in ore per i calcoli
+function stageRest(id){return(state.stageRests[id]||0)/60}
+
+function updateRest(id){
+  const el=document.getElementById('rm_'+id);
+  if(!el) return;
+  const m=Math.max(0,parseInt(el.value)||0);
+  if(m===0) delete state.stageRests[id]; else state.stageRests[id]=m;
+  render();
+}
+
+function applyDefaultRest(){
+  STAGES.forEach(s=>{
+    if(state.dayBreaks.has(s.id)) return;
+    if(state.defaultRestMin>0) state.stageRests[s.id]=state.defaultRestMin;
+    else delete state.stageRests[s.id];
+  });
+  render();
+}
+
+// Tooltip cliccabile — funziona su mobile e desktop
+function toggleTip(el){
+  if(typeof event!=='undefined') event.stopPropagation();
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.tip.open').forEach(t=>t.classList.remove('open'));
+  if(!wasOpen){el.querySelector('.tip-box').textContent=el.dataset.tip;el.classList.add('open');}
+}
+function tip(txt){return `<button class="tip" onclick="toggleTip(this)" data-tip="${txt.replace(/"/g,'&quot;').replace(/'/g,'&#39;')}">?<span class="tip-box"></span></button>`;}
+// Chiudi tooltip cliccando fuori
+document.addEventListener('click',()=>document.querySelectorAll('.tip.open').forEach(t=>t.classList.remove('open')));
+
+function updateBreakDep(id){
+  const el=document.getElementById('bd_'+id);
+  if(!el) return;
+  const val=el.value.trim();
+  if(val&&!/^\d{1,2}:\d{2}$/.test(val)){el.classList.add('invalid');return;}
+  el.classList.remove('invalid');
+  if(!val) delete state.breakDepartures[id];
+  else state.breakDepartures[id]=val;
+  render();
+}
+
+// Sequenza: dep_Bormio(id=0) → arr_1 → dep_1 → arr_2 → … → arr_13
+function buildSequence(){
+  const seq=[{id:0,field:'start'}]; // partenza da Bormio
+  STAGES.forEach(s=>{
+    seq.push({id:s.id,field:'arr'});
+    if(s.id!==N) seq.push({id:s.id,field:'dep'});
+  });
+  return seq;
+}
+
+function getNextTarget(){
+  for(const item of buildSequence()){
+    if(item.id===0){ if(!state.actualStart) return item; }
+    else { const at=state.actualTimes[item.id]||{}; if(!at[item.field]) return item; }
+  }
+  return null;
+}
+
+function registerNext(){
+  const target=getNextTarget();
+  if(!target) return;
+  const now=new Date();
+  const ts=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(target.id===0){ state.actualStart=ts; }
+  else {
+    if(!state.actualTimes[target.id]) state.actualTimes[target.id]={};
+    state.actualTimes[target.id][target.field]=ts;
+  }
+  state.lastRegistered={...target};
+  render();
+}
+
+// Trova l'ultimo campo compilato nella sequenza (ordine inverso)
+function getLastFilled(){
+  const seq=buildSequence();
+  for(let i=seq.length-1;i>=0;i--){
+    const item=seq[i];
+    if(item.id===0){if(state.actualStart) return item;}
+    else{if((state.actualTimes[item.id]||{})[item.field]) return item;}
+  }
+  return null;
+}
+
+function undoRegister(){
+  // Risale la sequenza: prima controlla lastRegistered (bottone), poi ultimo campo compilato
+  const target=state.lastRegistered||getLastFilled();
+  if(!target) return;
+  if(target.id===0){ state.actualStart=null; }
+  else {
+    if(state.actualTimes[target.id]){
+      delete state.actualTimes[target.id][target.field];
+      if(Object.keys(state.actualTimes[target.id]).length===0) delete state.actualTimes[target.id];
+    }
+  }
+  state.lastRegistered=null;
+  render();
+}
+
+function updateActualStart(){
+  const el=document.getElementById('act_start');
+  if(!el) return;
+  const val=el.value.trim();
+  if(val&&!/^\d{1,2}:\d{2}$/.test(val)){el.classList.add('invalid');return;}
+  el.classList.remove('invalid');
+  state.actualStart=val||null;
+  render();
+}
+
+function fmtClock(elapsedH){
+  const startFrac=state.startHour+state.startMinute/60;
+  const abs=startFrac+Math.max(0,elapsedH);
+  const dayIdx=Math.floor(abs/24);
+  let hh=Math.floor(abs)%24;
+  let mm=Math.round((abs-Math.floor(abs))*60);
+  if(mm===60){mm=0;hh=(hh+1)%24;}
+  const d=new Date(BASE_DATE.getTime()+dayIdx*86400000);
+  const dN=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+  return `${dN[d.getDay()]} ${d.getDate()}/${d.getMonth()+1} ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+}
+
+function computeElapsed(allT){
+  let el=0;
+  return STAGES.map((s,i)=>{el+=allT[i].med;const arr=el;el+=stageRest(s.id);return{arr,dep:el};});
+}
+
+// Converte "HH:MM" → ore elapsed da start
+// Candidate matching: ±4h anticipo / ±20h ritardo rispetto all'atteso (gestisce mezzanotte)
+function parseClockToElapsed(timeStr,expectedElapsed){
+  if(!timeStr||!/^\d{1,2}:\d{2}$/.test(timeStr)) return null;
+  const [h,m]=timeStr.split(':').map(Number);
+  if(h>23||m>59) return null;
+  const startFrac=state.startHour+state.startMinute/60;
+  const clockFrac=h+m/60;
+  const expectedAbs=expectedElapsed+startFrac;
+  const baseDay=Math.floor(expectedAbs/24);
+  const cands=[baseDay-1,baseDay,baseDay+1].map(d=>d*24+clockFrac);
+  let best=null,bestD=Infinity;
+  for(const c of cands){
+    const delta=c-expectedAbs;
+    if(delta<-4||delta>20) continue;
+    if(Math.abs(delta)<bestD){bestD=Math.abs(delta);best=c;}
+  }
+  return best===null?null:best-startFrac;
+}
+
+// Calcolo elapsed con dati reali + decay reale per tappe future
+// Pass 1: pf cumulativo piatto | Pass 2: corregge futuri con decay per-giorno
+function computeActualTimes(allT,days){
+  const isBreak=id=>state.dayBreaks.has(id);
+  // prevDep iniziale: usa partenza effettiva se registrata
+  let prevDep=state.actualStart?Math.max(0,parseClockToElapsed(state.actualStart,0)||0):0;
+  let cumulActual=0,cumulPlanned=0;
+
+  const raw=STAGES.map((s,i)=>{
+    const at=state.actualTimes[s.id]||{};
+    const pm=allT[i].med;
+    const brk=isBreak(s.id);
+    if(at.arr){
+      const arrEl=parseClockToElapsed(at.arr,prevDep);
+      if(arrEl===null||arrEl<prevDep-0.05){
+        const pf=cumulPlanned>0?cumulPlanned/cumulActual:1;
+        const arr=prevDep+pm/pf;
+        const dep=brk?computeBreakDep(s.id,arr):arr+stageRest(s.id);
+        prevDep=dep; return{arr,dep,isActual:false,isInvalid:true,rideTime:pm/pf,pf};
+      }
+      const rideTime=Math.max(arrEl-prevDep,0);
+      cumulActual+=Math.max(rideTime,0.05); cumulPlanned+=pm;
+      const pf=cumulPlanned/cumulActual;
+      let depEl;
+      if(at.dep){
+        const dp=parseClockToElapsed(at.dep,arrEl);
+        depEl=(dp!==null&&dp>=arrEl)?dp:(brk?computeBreakDep(s.id,arrEl):arrEl+stageRest(s.id));
+      } else depEl=brk?computeBreakDep(s.id,arrEl):arrEl+stageRest(s.id);
+      prevDep=depEl;
+      return{arr:arrEl,dep:depEl,isActual:true,rideTime,pf};
+    } else {
+      const pf=cumulPlanned>0?cumulPlanned/cumulActual:1;
+      const arr=prevDep+pm/pf;
+      const dep=brk?computeBreakDep(s.id,arr):arr+stageRest(s.id);
+      prevDep=dep; return{arr,dep,isActual:false,rideTime:pm/pf,pf};
+    }
+  });
+
+  // Decay reale: pf per giorno completato
+  const dayPfs=days.map(day=>{
+    let actR=0,planR=0,complete=true;
+    day.stages.forEach(s=>{
+      const idx=STAGES.findIndex(t=>t.id===s.id), el=raw[idx];
+      if(el.isActual){actR+=el.rideTime;planR+=allT[idx].med;}else complete=false;
+    });
+    const pf=actR>0?planR/actR:null;
+    return{pf,isComplete:complete&&actR>0};
+  });
+  const decayPairs=[];
+  for(let i=1;i<dayPfs.length;i++){
+    if(dayPfs[i-1].isComplete&&dayPfs[i].isComplete&&dayPfs[i-1].pf&&dayPfs[i].pf)
+      decayPairs.push((dayPfs[i-1].pf-dayPfs[i].pf)/dayPfs[i-1].pf*100);
+  }
+  const realDecay=decayPairs.length>0?decayPairs.reduce((a,b)=>a+b,0)/decayPairs.length:null;
+
+  // Pass 2: ricalcolo tappe future con decay
+  let lastCompDayIdx=-1;
+  dayPfs.forEach((d,i)=>{if(d.isComplete) lastCompDayIdx=i;});
+  if(realDecay!==null&&lastCompDayIdx>=0){
+    const lcs=days[lastCompDayIdx].stages;
+    const lastStagePosn=STAGES.findIndex(s=>s.id===lcs[lcs.length-1].id);
+    const lastPf=dayPfs[lastCompDayIdx].pf;
+    let prevDep2=raw[lastStagePosn].dep;
+    for(let i=lastStagePosn+1;i<STAGES.length;i++){
+      const s=STAGES[i], brk=isBreak(s.id);
+      const dayIdx=days.findIndex(d=>d.stages.some(ds=>ds.id===s.id));
+      const adjPf=Math.max(0.3,lastPf*Math.pow(1-realDecay/100,dayIdx-lastCompDayIdx));
+      const arr=prevDep2+allT[i].med/adjPf;
+      const dep=brk?computeBreakDep(s.id,arr):arr+stageRest(s.id);
+      prevDep2=dep; raw[i]={arr,dep,isActual:false,rideTime:allT[i].med/adjPf,pf:adjPf};
+    }
+  }
+
+  const globalPf=cumulPlanned>0?cumulPlanned/cumulActual:1;
+  return{stages:raw,pf:globalPf,dayPfs,realDecay};
+}
+
+function updateActual(id,field){
+  const el=document.getElementById('act_'+field+'_'+id);
+  if(!el) return;
+  if(!state.actualTimes[id]) state.actualTimes[id]={};
+  const val=el.value.trim();
+  if(val&&!/^\d{1,2}:\d{2}$/.test(val)){el.classList.add('invalid');return;}
+  el.classList.remove('invalid');
+  state.actualTimes[id][field]=val||null;
+  render();
+}
+
+// === PHYSICS (GPX segment-based) ===
+const G=9.81,RHO=1.1,CDA=0.40,CR=0.005,EFF=0.95;
+const V_DESC=30;
+// Precompute pedaling fraction per stage (segments with grade > -0.02)
+const PEDAL_FRAC={};
+for(let i=1;i<=N;i++){
+  let totalD=0,pedalD=0;
+  for(const[d,g]of SEGS[i]){totalD+=d; if(g>-0.02) pedalD+=d}
+  PEDAL_FRAC[i]=pedalD/totalD;
+}
+
+// Performance multipliers for fork: [ott, med, cons]
+const PERF={min:1.05,med:1.0,max:0.90};
+
+function solveFlatSpeed(power,grade,mass){
+  // Solve P*EFF = (CR+grade)*m*g*v + 0.5*rho*CdA*v^3 for v
+  // Only valid for grade near 0 (-0.02 to +0.015)
+  const pe=power*EFF;
+  const resist=(CR+grade)*mass*G;
+  // Good initial guess for near-flat
+  let v=Math.max(3, Math.pow(pe/( 0.5*RHO*CDA + Math.abs(resist)*0.1 ), 1/3));
+  if(v>20) v=8;
+  for(let i=0;i<30;i++){
+    const f=0.5*RHO*CDA*v*v*v+resist*v-pe;
+    const fp=1.5*RHO*CDA*v*v+resist;
+    if(Math.abs(fp)<1e-8) break;
+    const dv=f/fp;
+    v=v-dv;
+    if(v<1) v=1;
+    if(v>22) v=22;
+    if(Math.abs(dv)<1e-6) break;
+  }
+  return v*3.6; // km/h
+}
+
+function timeSegA(segs,vFlat,vam,perfMul){
+  // Mode A: VAM for climbs, vFlat for flat, V_DESC for descent
+  const vf=vFlat*perfMul, va=vam*perfMul;
+  let t=0;
+  for(const[d,g]of segs){
+    const dkm=d/1000;
+    if(g>0.02){
+      // Climb: time from VAM
+      t+=(d*g)/va; // elevGain(m) / VAM(m/h) = hours
+    } else if(g<-0.02){
+      // Descent: cap at V_DESC
+      t+=dkm/V_DESC;
+    } else {
+      // Flat/gentle gradient
+      t+=dkm/vf;
+    }
+  }
+  return t;
+}
+
+function timeSegBAvg(segs,power,mass,perfMul){
+  // Potenza media → differenziata per tipo segmento (avg power = mix climbing+flat+coast)
+  // In salita: ~1.60× la media (sforzo concentrato); in piano: ~0.80× (recupero relativo)
+  const pwClimb=power*perfMul*1.60; // watt effettivi in salita
+  const pwFlat=power*perfMul*0.80;  // watt effettivi in piano
+  let t=0;
+  for(const[d,g]of segs){
+    const dkm=d/1000;
+    if(g<-0.02){ t+=dkm/V_DESC }
+    else if(g>0.015){
+      const v=pwClimb*EFF/(mass*G*(g+CR))*3.6;
+      t+=dkm/Math.max(v,3);
+    } else {
+      t+=dkm/Math.max(solveFlatSpeed(pwFlat,g,mass),5);
+    }
+  }
+  return t;
+}
+
+function timeSegFTP(segs,ftp,intClimb,intFlat,mass,perfMul){
+  // Mode C: FTP con intensità differenziata salita/piano
+  const pC=ftp*intClimb/100*perfMul;
+  const pF=ftp*intFlat/100*perfMul;
+  let t=0;
+  for(const[d,g]of segs){
+    const dkm=d/1000;
+    if(g<-0.02){ t+=dkm/V_DESC }
+    else if(g>0.015){
+      const v=pC*EFF/(mass*G*(g+CR))*3.6;
+      t+=dkm/Math.max(v,3);
+    } else {
+      t+=dkm/Math.max(solveFlatSpeed(pF,g,mass),5);
+    }
+  }
+  return t;
+}
+
+function timeSegB(segs,power,mass,perfMul){
+  // Mode B: physics per segment
+  const pw=power*perfMul;
+  let t=0;
+  for(const[d,g]of segs){
+    const dkm=d/1000;
+    if(g<-0.02){
+      // Descent: use V_DESC (safety cap, realistic for loaded randonneur)
+      t+=dkm/V_DESC;
+    } else if(g>0.015){
+      // Climb: simplified model (aero negligible at low speed)
+      // v = P*η / (m*g*(grade+Cr))
+      const v_ms=pw*EFF/(mass*G*(g+CR));
+      const v_kmh=v_ms*3.6;
+      t+=dkm/Math.max(v_kmh,3);
+    } else {
+      // Flat / gentle slope: full aero model
+      const v=solveFlatSpeed(pw,g,mass);
+      t+=dkm/Math.max(v,5);
+    }
+  }
+  return t;
+}
+
+// === STATE ===
+const state={
+  dayBreaks:new Set(PRESETS['6 giorni']),
+  viewMode:'table',calcMode:'A',
+  vFlat:25,vam:800,
+  weightRider:80,weightBike:15,
+  avgPower:130,ftp:275,intensityClimb:75,intensityFlat:55,fatigueDecay:3,
+  defaultRestMin:0,         // minuti sosta pre-compilazione
+  startHour:7,startMinute:0,
+  defaultDepartureHour:5,   // ora di ripartenza default mattina
+  stageRests:{},            // {stageId: ore decimali} — soste brevi
+  breakDepartures:{},       // {stageId: "HH:MM"} — ripartenza per break di giornata
+  actualTimes:{},           // {stageId: {arr:"HH:MM", dep:"HH:MM"}}
+  actualStart:null,         // "HH:MM" — partenza effettiva da Bormio (primo click tasto)
+  lastRegistered:null,      // {id, field} — ultimo campo scritto dal tasto centrale
+  _lastBD:null,             // trasferimento breakDep tra toggle
+};
+function mass(){return state.weightRider+state.weightBike}
+function zLabel(p){ if(p<53)return'Z1'; if(p<63)return'Z2 bassa'; if(p<73)return'Z2'; if(p<80)return'Z2 alta'; return'Z3' }
+
+function computeTimes(){
+  const m=mass();
+  const decay=state.fatigueDecay/100;
+  const dayOf={};
+  let curDay=1;
+  STAGES.forEach(s=>{dayOf[s.id]=curDay; if(state.dayBreaks.has(s.id)) curDay++});
+  return STAGES.map(s=>{
+    const segs=SEGS[s.id];
+    const day=dayOf[s.id];
+    const fatigue=Math.max(0.5, 1-decay*(day-1));
+    const t={};
+    for(const[k,pf]of Object.entries(PERF)){
+      const tp=pf*fatigue;
+      if(state.calcMode==='A') t[k]=timeSegA(segs,state.vFlat,state.vam,tp);
+      else if(state.calcMode==='B') t[k]=timeSegBAvg(segs,state.avgPower,m,tp);
+      else t[k]=timeSegFTP(segs,state.ftp,state.intensityClimb,state.intensityFlat,m,tp);
+    }
+    t.day=day;
+    t.fatigue=fatigue;
+    return t;
+  });
+}
+function computeDays(allT){
+  const res=[]; let cur={stages:[],km:0,elev:0,times:{min:0,med:0,max:0},rest:0};
+  STAGES.forEach((s,i)=>{
+    cur.stages.push(s); cur.km+=s.km; cur.elev+=s.elev;
+    cur.times.min+=allT[i].min; cur.times.med+=allT[i].med; cur.times.max+=allT[i].max;
+    cur.rest+=stageRest(s.id);
+    if(state.dayBreaks.has(s.id)||s.id===N){cur.load=loadScore(cur.km,cur.elev); res.push({...cur}); cur={stages:[],km:0,elev:0,times:{min:0,med:0,max:0},rest:0}}
+  });
+  if(cur.stages.length){cur.load=loadScore(cur.km,cur.elev); res.push(cur)}
+  return res;
+}
+
+function fmt(n){return n.toLocaleString('it-IT')}
+function fmtT(h){if(h<0)h=0; const hh=Math.floor(h), mm=Math.round((h-hh)*60); return hh+'h'+String(mm).padStart(2,'0')}
+function intensity(km,el){
+  // Scala per singole tappe (max tappa ≈ 160 km / 3000 m D+)
+  const s=km/160*.4+el/3000*.6;
+  if(s>.7) return {bg:'#F5E1DC',fg:'#8A3322',l:'Estrema'};
+  if(s>.5) return {bg:'#F5EAD8',fg:'#8A6422',l:'Alta'};
+  if(s>.3) return {bg:'#EAF4EE',fg:'#1E5C40',l:'Media'};
+  return {bg:'#E0ECF0',fg:'#2A5A6A',l:'Bassa'};
+}
+function intensityDay(km,el){
+  // Scala per giornate randonnée alpina (soglie realistiche per giorno intero)
+  const s=km/280*.4+el/4500*.6;
+  if(s>.9) return {bg:'#F5E1DC',fg:'#8A3322',l:'Estrema'};
+  if(s>.65) return {bg:'#F5EAD8',fg:'#8A6422',l:'Alta'};
+  if(s>.4) return {bg:'#EAF4EE',fg:'#1E5C40',l:'Media'};
+  return {bg:'#E0ECF0',fg:'#2A5A6A',l:'Bassa'};
+}
+function cv(a){if(a.length<2)return 0; const m=a.reduce((x,y)=>x+y,0)/a.length; if(!m)return 0; return Math.sqrt(a.reduce((x,v)=>x+(v-m)**2,0)/a.length)/m}
+
+function renderHeroStats(days,totT,perfFactor,realDecay,totalRest){
+  const totElapsed=totT.med+totalRest;
+  const remaining=TIME_LIMIT-totElapsed;
+  const budgetColor=remaining<0?'var(--red)':remaining<10?'var(--amber)':'var(--green)';
+  const pfPct=Math.round((perfFactor-1)*100);
+  const pfClass=pfPct>2?'faster':pfPct<-2?'slower':'neutral';
+  const pfLabel=pfPct>0?`+${pfPct}% sul piano`:pfPct<0?`${pfPct}% sotto piano`:'In piano';
+  const pfHtml=perfFactor!==1?`<span class="pf-badge ${pfClass}">${pfLabel}</span>`:'';
+  let decayStat='';
+  if(realDecay!==null){
+    const dc=realDecay>state.fatigueDecay*1.3?'var(--red)':realDecay<state.fatigueDecay*0.7?'var(--green)':'var(--amber)';
+    decayStat=`<div class="big-stat"><div class="num" style="color:${dc}">${realDecay.toFixed(1)}<span class="unit-sm">%/g</span></div><div class="label">Affaticamento reale (piano: ${state.fatigueDecay}%)</div></div>`;
+  }
+  document.getElementById('heroStats').innerHTML=`
+    <div class="big-stat"><div class="num">${fmt(TOTAL_KM)} <span class="unit-sm">km</span></div><div class="label">attraverso le Alpi</div></div>
+    <div class="big-stat"><div class="num">${fmt(TOTAL_ELEV)} <span class="unit-sm">dsl+</span></div><div class="label">Dislivello positivo</div></div>
+    <div class="big-stat"><div class="num">13</div><div class="label">Tappe previste</div></div>
+    <div class="big-stat"><div class="num">${days.length}</div><div class="label">Giorni di programmazione</div></div>
+    <div class="big-stat"><div class="num">${fmtT(totT.med)}</div><div class="label">Tempo pedalata (medio) ${pfHtml}</div></div>
+    ${decayStat}
+    <div class="big-stat"><div class="num" style="color:${budgetColor}">${remaining>=0?'+':''}${fmtT(Math.abs(remaining))}</div><div class="label">${remaining>=0?'Margine sul limite 145h':'SFORAMENTO limite 145h'}</div></div>
+  `;
+}
+
+function render(){
+  const allT=computeTimes(), days=computeDays(allT);
+  const {stages:elapsed, pf:perfFactor, dayPfs, realDecay}=computeActualTimes(allT,days);
+  const totT={min:0,med:0,max:0};
+  allT.forEach(t=>{totT.min+=t.min;totT.med+=t.med;totT.max+=t.max});
+  // totalRest include pause notturne: elapsed_arrivo_finale - somma_pedalata
+  const totalRest=Math.max(0,elapsed[N-1].arr-totT.med);
+  const loads=days.map(d=>d.load), cvv=cv(loads);
+  const meanL=loads.reduce((a,b)=>a+b,0)/loads.length;
+  const maxL=Math.max(...loads), minL=Math.min(...loads);
+  let cKm=0,cEl=0;
+  const cum=STAGES.map(s=>{cKm+=s.km;cEl+=s.elev;return{cKm,cEl,rKm:TOTAL_KM-cKm,rEl:TOTAL_ELEV-cEl,pct:Math.round(cKm/TOTAL_KM*100)}});
+  renderHeroStats(days,totT,perfFactor,realDecay,totalRest);
+
+  let html='';
+
+  // === SEZIONE PARAMETRI ===
+  html+=`<div class="section">
+    <div class="section-head">
+      <div class="bar"></div>
+      <div>
+        <h2>Parametri di calcolo</h2>
+        <p>Tre modelli di stima: velocità diretta, potenza media, o FTP con intensità differenziata. Calcolo su 2430 segmenti GPX reali.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="params-row">
+        <span class="panel-label">Modello</span>
+        <div class="btn-group">
+          <button class="${state.calcMode==='A'?'active':''}" onclick="setMode('A')">Velocità + VAM</button>
+          <button class="${state.calcMode==='B'?'active':''}" onclick="setMode('B')">Potenza media</button>
+          <button class="${state.calcMode==='C'?'active':''}" onclick="setMode('C')">FTP + Peso</button>
+        </div>
+      </div>`;
+  if(state.calcMode==='A'){
+    html+=`<div class="params-grid">
+      <div class="param-item"><label>Vel. pianura — Giorno 1 (km/h) ${tip('Velocità media su tratti pianeggianti il primo giorno. Es: 25 km/h su strada, 20 su gravel. Cala nei giorni successivi secondo la Fatica.')}</label><input type="number" value="${state.vFlat}" min="10" max="45" step="0.5" onchange="state.vFlat=+this.value;render()"></div>
+      <div class="param-item"><label>VAM salita — Giorno 1 (m/h) ${tip('Velocità Ascensionale Media il primo giorno. 800 m/h = ~13 km/h su 6%. Su randonnée multi-day aspettati 600-750 m/h.')}</label><input type="number" value="${state.vam}" min="200" max="1500" step="50" onchange="state.vam=+this.value;render()"></div>
+      <div class="param-item"><label>Vel. discesa (km/h) ${tip('Velocità media in discesa su strade alpine con bici carica. 30 km/h è conservativo ma realistico.')}</label><input type="number" value="${V_DESC}" disabled></div>
+      <div class="param-item"><label>Fatica (%/giorno) ${tip('Decadimento cumulativo: ogni giorno VAM e velocità calano di questa %. Es: 3% → G1=100%, G2=97%, G3=94%.')}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+    </div>`;
+  } else if(state.calcMode==='B'){
+    const vamEquiv=Math.round(state.avgPower*1.60*EFF/(mass()*G*(0.07+CR))*3.6*70);
+    html+=`<div class="params-grid">
+      <div class="param-item"><label>Potenza media di pedalata (W) ${tip('La potenza media quando pedali attivamente. Il modello applica ×1.60 in salita e ×0.80 in piano per simulare la distribuzione reale dello sforzo. Esempio: 130W medi = ~208W in salita, ~104W in piano.')}</label><input type="number" value="${state.avgPower}" min="50" max="400" step="5" onchange="state.avgPower=+this.value;render()"><div style="font-size:11px;color:var(--ink3);margin-top:4px">≈ ${vamEquiv} m/h VAM su 7% (G1)</div></div>
+      <div class="param-item"><label>Peso ciclista (kg) ${tip('Il tuo peso corporeo.')}</label><input type="number" value="${state.weightRider}" min="40" max="150" step="1" onchange="state.weightRider=+this.value;render()"></div>
+      <div class="param-item"><label>Peso bici carica (kg) ${tip('Bici con borse, borracce, ricambi. Randonneur bikepacking: 12-18 kg.')}</label><input type="number" value="${state.weightBike}" min="5" max="30" step="0.5" onchange="state.weightBike=+this.value;render()"></div>
+      <div class="param-item"><label>Vel. discesa (km/h) ${tip('Velocità media in discesa su strade alpine con bici carica.')}</label><input type="number" value="${V_DESC}" disabled></div>
+      <div class="param-item"><label>Fatica (%/giorno) ${tip('Decadimento cumulativo: ogni giorno la potenza cala di questa %. Es: 3% → G2=97%, G3=94%.')}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+    </div>`;
+  } else {
+    // === MODE C: FTP + Peso ===
+    const pClimb=state.ftp*state.intensityClimb/100;
+    const pFlat=state.ftp*state.intensityFlat/100;
+    html+=`<div class="params-grid">
+      <div class="param-item"><label>FTP (W) ${tip('Functional Threshold Power: potenza sostenibile per ~1 ora. Base per calcolare le intensità.')}</label><input type="number" value="${state.ftp}" min="100" max="500" step="5" onchange="state.ftp=+this.value;render()"></div>
+      <div class="param-item"><label>Peso ciclista (kg) ${tip('Il tuo peso corporeo.')}</label><input type="number" value="${state.weightRider}" min="40" max="150" step="1" onchange="state.weightRider=+this.value;render()"></div>
+      <div class="param-item"><label>Peso bici carica (kg) ${tip('Peso bici con borse, borracce, ricambi.')}</label><input type="number" value="${state.weightBike}" min="5" max="30" step="0.5" onchange="state.weightBike=+this.value;render()"></div>
+      <div class="param-item"><label>Vel. discesa (km/h) ${tip('Velocità media in discesa su strade alpine.')}</label><input type="number" value="${V_DESC}" disabled></div>
+      <div class="param-item"><label>Fatica (%/giorno) ${tip('Decadimento cumulativo: ogni giorno le potenze calano di questa %.')}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <span style="font-size:16px;font-weight:700;color:var(--green)">${state.intensityClimb}% FTP</span>
+          <span style="font-size:13px;color:var(--ink2)">${Math.round(pClimb)}W in salita</span>
+          ${tip('Intensità in salita (pendenza > 1.5%). Multi-day endurance: 70-80% FTP. A 75% con FTP 275 = 206W.')}
+        </div>
+        <input type="range" min="55" max="90" step="1" value="${state.intensityClimb}" oninput="state.intensityClimb=+this.value;render()" style="width:100%">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-top:4px"><span>55%</span><span>Intensità salita</span><span>90%</span></div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <span style="font-size:16px;font-weight:700;color:var(--green)">${state.intensityFlat}% FTP</span>
+          <span style="font-size:13px;color:var(--ink2)">${Math.round(pFlat)}W in piano</span>
+          <span class="tip" title="Intensità in pianura (pendenza < 1.5%). In endurance si sta più rilassati: 50-65% FTP. A 55% con FTP 275 = 151W → ~25 km/h.">?</span>
+        </div>
+        <input type="range" min="40" max="75" step="1" value="${state.intensityFlat}" oninput="state.intensityFlat=+this.value;render()" style="width:100%">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-top:4px"><span>40%</span><span>Intensità piano</span><span>75%</span></div>
+      </div>
+    </div>`;
+  }
+  html+=`<div class="params-note">2430 segmenti GPX · Forchetta ±5%/-10% · Fatica -${state.fatigueDecay}%/g cumulativo · V_discesa ${V_DESC} km/h · CdA 0.40 · Cr 0.005 · ρ 1.1 · η 0.95</div>
+    </div>
+  </div>`;
+
+  const totElapsed=totT.med+totalRest;
+  const remaining=TIME_LIMIT-totElapsed;
+  const budgetPct=Math.min(100,Math.round(totElapsed/TIME_LIMIT*100));
+  const budgetColor=remaining<0?'var(--red)':remaining<10?'var(--amber)':'var(--green)';
+  const deadlineTxt=fmtClock(TIME_LIMIT);
+  html+=`<div class="section">
+    <div class="section-head">
+      <div class="bar"></div>
+      <div>
+        <h2>Budget tempi</h2>
+        <p>Tempo limite: <b>145 ore</b> dal via (regolamento Alpi 4000). Inserisci l'ora di partenza pianificata; registra i passaggi reali con il tasto verde.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="params-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-bottom:20px">
+        <div class="param-item">
+          <label>Scadenza (145h)</label>
+          <div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:6px">${deadlineTxt}</div>
+        </div>
+        <div class="param-item">
+          <label>Tempo pedalata (medio)</label>
+          <div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:6px">${fmtT(totT.med)}</div>
+        </div>
+        <div class="param-item">
+          <label>Soste totali (incl. notturne)</label>
+          <div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:6px">${fmtT(totalRest)}</div>
+        </div>
+        <div class="param-item">
+          <label>Elapsed totale</label>
+          <div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:6px">${fmtT(totElapsed)}</div>
+        </div>
+        <div class="param-item">
+          <label>Margine</label>
+          <div style="font-size:20px;font-weight:700;color:${budgetColor};margin-top:4px">${remaining>=0?'+':''}${fmtT(Math.abs(remaining))}</div>
+        </div>
+      </div>
+      <div style="margin-bottom:6px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)">
+        <span>Partenza ${String(state.startHour).padStart(2,'0')}:${String(state.startMinute).padStart(2,'0')}</span>
+        <span style="color:${budgetColor};font-weight:600">${budgetPct}% del budget utilizzato</span>
+        <span>Scadenza ${deadlineTxt}</span>
+      </div>
+      <div style="height:10px;background:var(--bg-alt);border-radius:5px;overflow:hidden;border:1px solid var(--line)">
+        <div style="height:100%;width:${budgetPct}%;background:${budgetColor};border-radius:5px;transition:width .3s"></div>
+      </div>
+      ${remaining<0?`<div style="margin-top:12px;padding:10px 16px;background:#F5E1DC;border:1px solid #D4A09A;border-radius:4px;font-size:13px;color:#8A3322;font-weight:600">⚠ Sforamento di ${fmtT(Math.abs(remaining))} sul limite regolamentare. Ridurre le soste o aumentare le performance stimate.</div>`:''}
+      ${(()=>{
+        const nxt=getNextTarget();
+        const hasUndo=!!(state.lastRegistered||getLastFilled());
+        let btnHtml, nextInfo='';
+        if(!nxt){
+          btnHtml=`<button class="reg-main-btn s-done" disabled>✓ Tutte le tappe registrate</button>`;
+        } else {
+          let label, cls;
+          if(nxt.id===0){
+            label='▲ Registra partenza — Bormio';
+            cls='s-dep';
+          } else {
+            const stg=STAGES.find(s=>s.id===nxt.id);
+            label=nxt.field==='arr'?`▼ Registra arrivo — ${stg.to}`:`▲ Registra partenza — ${stg.to}`;
+            cls=nxt.field==='arr'?'s-arr':'s-dep';
+          }
+          btnHtml=`<button class="reg-main-btn ${cls}" onclick="registerNext()">${label}</button>`;
+          const tot=buildSequence().length;
+          const done=buildSequence().filter(x=>{
+            if(x.id===0) return !!state.actualStart;
+            return !!((state.actualTimes[x.id]||{})[x.field]);
+          }).length;
+          nextInfo=`<span class="reg-next-info">${done}/${tot} passaggi registrati</span>`;
+        }
+        const undoAttr=hasUndo?'':'disabled';
+        const undoLabel=(()=>{
+          const t=state.lastRegistered||getLastFilled();
+          if(!t) return '↺ Annulla';
+          if(t.id===0) return `↺ Annulla — part. Bormio ${state.actualStart||''}`;
+          const stg=STAGES.find(s=>s.id===t.id);
+          const val=((state.actualTimes[t.id]||{})[t.field])||'';
+          return `↺ Annulla — ${t.field==='arr'?'arr.':'part.'} ${stg.to}${val?' '+val:''}`;
+        })();
+        return `<div class="reg-main-wrap">
+          ${btnHtml}
+          <button class="undo-btn" ${undoAttr} onclick="undoRegister()">${undoLabel}</button>
+          ${nextInfo}
+        </div>`;
+      })()}
+    </div>
+  </div>`;
+
+  // === SEZIONE PIANIFICAZIONE ===
+  html+=`<div class="section">
+    <div class="section-head">
+      <div class="bar"></div>
+      <div>
+        <h2>Pianificazione giorni</h2>
+        <p>Usa i preset per caricare configurazioni bilanciate automaticamente, oppure personalizza liberamente cliccando le forbici.</p>
+      </div>
+    </div>`;
+
+  if(days.length>1){
+    const bPct=Math.max(0,Math.min(100,100-cvv*200));
+    const bC=bPct>70?'var(--green)':bPct>40?'var(--amber)':'var(--red)';
+    html+=`<div class="balance-row">
+      <span class="balance-label">Bilanciamento carico</span>
+      <div class="balance-bar"><div class="balance-fill" style="width:${bPct}%;background:${bC}"></div></div>
+      <span class="balance-meta"><b>CV ${(cvv*100).toFixed(1)}%</b></span>
+      <span class="balance-meta">min <b>${Math.round(minL)}</b> · max <b>${Math.round(maxL)}</b> · Δ <b>${Math.round(maxL-minL)}</b></span>
+    </div>`;
+  }
+
+  html+=`<div class="params-row" style="flex-wrap:wrap;gap:10px;align-items:center">
+    <span class="panel-label" style="margin-bottom:0">Preset bilanciati:</span>`;
+  for(const k of Object.keys(PRESETS)){
+    const ps=new Set(PRESETS[k]);
+    let isA=k!=='Reset'&&ps.size===state.dayBreaks.size;
+    if(isA) for(const v of ps) if(!state.dayBreaks.has(v)){isA=false;break}
+    html+=`<button class="btn-pill ${isA?'active':''}" onclick="applyPreset('${k}')">${k}</button>`;
+  }
+  html+=`<div style="flex:1"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+      <span style="font-size:12px;color:var(--ink3);white-space:nowrap">Partenza:</span>
+      <input type="number" min="0" max="23" value="${state.startHour}" style="width:46px" onchange="state.startHour=Math.min(23,Math.max(0,+this.value));render()">
+      <span style="color:var(--ink3);font-weight:700">:</span>
+      <input type="number" min="0" max="55" step="5" value="${String(state.startMinute).padStart(2,'0')}" style="width:46px" onchange="state.startMinute=Math.min(59,Math.max(0,+this.value));render()">
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-left:12px">
+      <span style="font-size:12px;color:var(--ink3);white-space:nowrap">Soste:</span>
+      <input type="number" min="0" step="5" value="${state.defaultRestMin}" id="defRestInput" style="width:52px" onchange="state.defaultRestMin=Math.max(0,+this.value)" placeholder="0">
+      <span style="font-size:11px;color:var(--ink4)">min</span>
+      <button onclick="applyDefaultRest()" style="padding:5px 10px;font-size:12px;font-family:var(--font);background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer">Applica a tutte</button>
+    </div>
+  </div>`;
+
+  // === VISTA GIORNI (unica vista) ===
+  {
+    days.forEach((day,di)=>{
+      let ckb=0,ceb=0; for(let d=0;d<di;d++){ckb+=days[d].km;ceb+=days[d].elev}
+      const cka=ckb+day.km, cea=ceb+day.elev;
+      const firstStageIdx=STAGES.findIndex(s=>s.id===day.stages[0].id);
+      const lastStageIdx=STAGES.findIndex(s=>s.id===day.stages[day.stages.length-1].id);
+      const dayStartElapsed=firstStageIdx>0?elapsed[firstStageIdx-1].dep:0;
+      const dayEndElapsed=elapsed[lastStageIdx].dep;
+      const dayTimeMed=day.times.med+day.rest;
+      const dC=dayTimeMed<12?'#1E5C40':dayTimeMed<16?'#8A6422':dayTimeMed<20?'#8A4A22':'#8A3322';
+      html+=`<div class="day-card">
+        <div class="day-head">
+          <div class="day-num-block">
+            <span class="lbl">Giorno</span>
+            <span class="num">${String(di+1).padStart(2,'0')}</span>
+          </div>
+          <div class="day-meta">
+            <span><span class="val">${fmt(day.km)}</span><span class="u">km</span></span>
+            <span><span class="val">${fmt(day.elev)}</span><span class="u">m D+</span></span>
+            <span><span class="val">${day.stages.length}</span><span class="u">tapp${day.stages.length>1?'e':'a'}</span></span>
+            <span class="t-med" style="font-size:14px;color:var(--ink3)" title="Solo pedalata">${fmtT(day.times.med)}</span>
+            ${day.rest>0?`<span style="color:var(--amber);font-size:13px">+${fmtT(day.rest)} soste</span>`:''}
+            <span class="t-med" style="font-size:16px;color:${dC};font-weight:700" title="Pedalata + soste">${fmtT(dayTimeMed)} tot.</span>
+            ${(()=>{const h=dayTimeMed;const c=h<12?'#1E5C40':h<16?'#8A6422':h<20?'#8A4A22':'#8A3322';const b=h<12?'#EAF4EE':h<16?'#F5EAD8':h<20?'#F5E0D0':'#F5E1DC';return '<span class="load-pct-tag" style="background:'+b+';color:'+c+'">'+(h<12?'< 12h':h<16?'12–16h':h<20?'16–20h':'> 20h')+'</span>'})()}
+          </div>
+          <div style="font-size:12px;color:var(--ink3);white-space:nowrap;text-align:right;line-height:2">
+            ${di>0?(()=>{
+              const prevLastStageId=days[di-1].stages[days[di-1].stages.length-1].id;
+              const bdVal=state.breakDepartures[prevLastStageId]||'';
+              const ph=String(state.defaultDepartureHour).padStart(2,'0')+':00';
+              return `<div style="display:flex;align-items:center;gap:5px;justify-content:flex-end">
+                <span style="font-size:11px;color:var(--ink4)">Riparte:</span>
+                <input id="bd_${prevLastStageId}" type="text" value="${bdVal}" placeholder="${ph}" maxlength="5"
+                  class="act-input${bdVal?' has-val':''}" onchange="updateBreakDep(${prevLastStageId})"
+                  style="width:54px" title="Ora di ripartenza">
+              </div>`;
+            })():''}
+            <div><b style="color:var(--ink)">▶</b> ${fmtClock(dayStartElapsed)}</div>
+          </div>
+        </div>
+        <div class="day-stages">`;
+      day.stages.forEach((s,si)=>{
+        const stageGlobalIdx=STAGES.findIndex(t=>t.id===s.id);
+        const st=allT[s.id-1];
+        const el=elapsed[stageGlobalIdx];
+        const hasBreak=state.dayBreaks.has(s.id);
+        const isLastInDay=si===day.stages.length-1;
+        const isLastAbs=s.id===N;
+        const at=state.actualTimes[s.id]||{};
+
+
+        // Part. da / Arr. a (live inputs nella day view)
+        let partDa='', arrA='';
+        if(si===0&&di===0){
+          // Prima tappa del primo giorno: Part. da = actualStart
+          partDa=`<input id="act_start" type="text" placeholder="HH:MM" value="${state.actualStart||''}" maxlength="5" class="act-input${state.actualStart?' has-val':''}" onchange="updateActualStart()" style="width:54px">`;
+        } else if(si===0){
+          // Prima tappa di un giorno successivo: Part. da = dep del giorno precedente
+          const prevLastId=days[di-1].stages[days[di-1].stages.length-1].id;
+          const prevAt2=state.actualTimes[prevLastId]||{};
+          partDa=`<input id="act_dep_${prevLastId}" type="text" placeholder="HH:MM" value="${prevAt2.dep||''}" maxlength="5" class="act-input${prevAt2.dep?' has-val':''}" onchange="updateActual(${prevLastId},'dep')" style="width:54px">`;
+        } else {
+          const prevS=day.stages[si-1];
+          const prevAt2=state.actualTimes[prevS.id]||{};
+          partDa=`<input id="act_dep_${prevS.id}" type="text" placeholder="HH:MM" value="${prevAt2.dep||''}" maxlength="5" class="act-input${prevAt2.dep?' has-val':''}" onchange="updateActual(${prevS.id},'dep')" style="width:54px">`;
+        }
+        arrA=`<input id="act_arr_${s.id}" type="text" placeholder="HH:MM" value="${at.arr||''}" maxlength="5" class="act-input${at.arr?' has-val':''}" onchange="updateActual(${s.id},'arr')" style="width:54px">`;
+
+        // Badge orario stimato
+        const isDone=el.isActual;
+        const stimBadge=isDone
+          ? `<span style="font-size:10px;font-weight:700;color:var(--green)">${fmtT(el.rideTime)}</span>`
+          : `<span style="font-size:11px;color:var(--ink2)">${fmtClock(el.arr)}</span>`;
+
+        // % cumulativo
+        const cStage=cum[stageGlobalIdx];
+        const pctBadge=`<span style="font-size:10px;color:var(--ink4);white-space:nowrap">${cStage.pct}%</span>`;
+
+        // Break button
+        let breakBtn='';
+        if(!isLastAbs){
+          if(isLastInDay&&hasBreak){
+            breakBtn=`<button class="break-btn on" onclick="toggleBreak(${s.id})">↓ Unisci</button>`;
+          } else if(!isLastInDay){
+            breakBtn=`<button class="break-btn" onclick="toggleBreak(${s.id})">✂ Dividi</button>`;
+          }
+        }
+
+        // Sosta: nascosta su break stage E sull'ultima tappa
+        const restMin=state.stageRests[s.id]||0;
+        const sostaHtml2=(hasBreak||isLastAbs)?'':`<span style="display:flex;align-items:center;gap:4px;font-size:11px">
+            <span style="color:var(--ink4)">Sosta:</span>
+            <input id="rm_${s.id}" type="number" min="0" value="${restMin}" style="width:46px;padding:3px;font-size:11px;border:1px solid var(--line2);border-radius:3px;text-align:center;font-family:var(--font)" onchange="updateRest(${s.id})"><span style="font-size:10px;color:var(--ink4)">min</span>
+          </span>`;
+
+        html+=`<div class="day-stage">
+          <span class="id">${s.id}</span>
+          <div style="flex:1;min-width:120px"><div class="route"><span class="from">${s.from}</span><span class="arr">→</span><span class="to">${s.to}</span></div></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+            <span style="width:68px;text-align:right;font-weight:600;color:var(--ink);white-space:nowrap">${s.km} km</span>
+            <span style="width:72px;text-align:right;font-weight:500;color:var(--ink3);white-space:nowrap">${fmt(s.elev)} m</span>
+            ${pctBadge}
+            <span style="width:150px;text-align:right;font-size:12px;white-space:nowrap"><span class="t-min">${fmtT(st.min)}</span> · <span class="t-med">${fmtT(st.med)}</span> · <span class="t-max">${fmtT(st.max)}</span></span>
+            <span style="width:105px;text-align:right;white-space:nowrap">${stimBadge}</span>
+            <span style="display:flex;align-items:center;width:130px;padding-left:12px;border-left:2px solid var(--line);box-sizing:border-box">${sostaHtml2}</span>
+            <span style="display:flex;align-items:center;gap:8px;padding-left:12px;border-left:2px solid var(--line)">
+              <span style="display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap"><span style="color:var(--ink4);font-size:10px">Part.</span>${partDa}</span>
+              <span style="display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap"><span style="color:var(--ink4);font-size:10px">Arr.</span>${arrA}</span>
+            </span>
+            <span style="display:flex;align-items:center;padding-left:12px;border-left:2px solid var(--line);width:90px;box-sizing:border-box">
+              ${breakBtn}
+            </span>
+          </div>
+        </div>`;
+      });
+      html+=`</div>
+        <div class="day-foot">
+          <span><b>Fine giorno:</b> ${fmt(cka)} km · ${Math.round(cka/TOTAL_KM*100)}% percorso · <b>${fmtClock(dayEndElapsed)}</b></span>
+          <span><b>Restano:</b> ${fmt(TOTAL_KM-cka)} km · ${fmt(TOTAL_ELEV-cea)} m D+</span>
+        </div>
+      </div>`;
+    });
+
+    // Chart — altezze in PIXEL proporzionali, label separate dalle barre
+    html+=`<div class="chart-card">
+      <div class="panel-label">Tempo totale per giorno (pedalata + soste brevi)</div>
+      <div class="chart-bars">`;
+    const dayTots=days.map(d=>d.times.med+d.rest);
+    const maxTime=Math.max(...dayTots,1);
+    const BAR_MAX=140; // pixel barra massima — coincide con height:.chart-bars (160px) - margine top (20px)
+    // Linee di riferimento: bottom esatto rispetto al fondo delle barre
+    [12,16,20].forEach(h=>{
+      if(h<=maxTime*1.05){
+        const px=Math.round((h/maxTime)*BAR_MAX);
+        const col=h===12?'var(--green)':h===16?'var(--amber)':'var(--red)';
+        html+=`<div style="position:absolute;bottom:${px}px;left:0;right:0;border-top:1.5px dashed ${col};pointer-events:none;z-index:2">
+          <span style="position:absolute;right:4px;top:-12px;font-size:9px;font-weight:700;color:${col};background:#fff;padding:0 3px">${h}h</span>
+        </div>`;
+      }
+    });
+    // Barre: SOLO top-label e barra, nessun label sotto
+    dayTots.forEach((tot,di)=>{
+      const barPx=Math.max(2,Math.round((tot/maxTime)*BAR_MAX));
+      const tc=tot<12?'var(--green)':tot<16?'var(--amber)':tot<20?'#E07030':'var(--red)';
+      html+=`<div class="chart-bar-wrap">
+        <div class="chart-bar-top">${fmtT(tot)}</div>
+        <div class="chart-bar" style="height:${barPx}px;background:${tc}"></div>
+      </div>`;
+    });
+    html+=`</div>
+      <div class="chart-sub-row">`;
+    days.forEach((day,di)=>{
+      html+=`<div class="chart-sub-item">${day.km}km · ${fmt(day.elev)}m<div class="chart-sub-day">G${String(di+1).padStart(2,'0')}</div></div>`;
+    });
+    html+=`</div>
+      <div class="chart-legend">
+        <span><span class="chart-swatch" style="background:var(--green)"></span>&lt; 12h</span>
+        <span><span class="chart-swatch" style="background:var(--amber)"></span>12–16h</span>
+        <span><span class="chart-swatch" style="background:#E07030"></span>16–20h</span>
+        <span><span class="chart-swatch" style="background:var(--red)"></span>&gt; 20h</span>
+      </div>
+    </div>`;
+    html+=`</div>
+      <div class="chart-legend">
+        <span><span class="chart-swatch" style="background:var(--green)"></span>&lt; 12h</span>
+        <span><span class="chart-swatch" style="background:var(--amber)"></span>12–16h</span>
+        <span><span class="chart-swatch" style="background:#E07030"></span>16–20h</span>
+        <span><span class="chart-swatch" style="background:var(--red)"></span>&gt; 20h</span>
+      </div>
+    </div>`;
+  }
+  html+=`</div>`;
+
+  // === NOTE ===
+  html+=`<div class="notes">
+    <h3>Note sul modello di calcolo</h3>
+    <p><b>Calcolo su GPX ufficiali</b> (13 file, 2430 segmenti da ~500m). Ogni segmento ha pendenza reale dal profilo altimetrico. D+ totale GPX: 25.299m vs 22.215m sito (+14%, tipico: GPX cattura micro-ondulazioni).</p>
+    <p><b>Segmenti:</b> ogni ~500m classificato per pendenza reale. Modo A: VAM per salite &gt;2%, vel. pianura per piatto, 30 km/h per discese. Modo Strava: potenza media corretta per coasting ratio (dal profilo GPX per tappa).</p>
+    <p><b>Forchetta:</b> variazione della performance ±5% (ott.) / nominale / -10% (cons.) su velocità o potenza. Riflette condizioni favorevoli vs fatica/vento. <b>Tempi netti</b> — non include soste ai checkpoint.</p>
+    <p><b>Modo FTP:</b> intensità differenziata salita/piano. v = P·η / (m·g·(grad+Cr)) per salite, Newton per piano. La differenza di intensità riproduce il comportamento reale (si spinge di più in salita).</p>
+  </div>`;
+
+  document.getElementById('app').innerHTML=html;
+}
+
+function toggleBreak(id){
+  if(state.dayBreaks.has(id)){
+    state._lastBD=state.breakDepartures[id]||null;
+    state.dayBreaks.delete(id);
+  } else {
+    state.dayBreaks.add(id);
+    if(state._lastBD&&!state.breakDepartures[id]) state.breakDepartures[id]=state._lastBD;
+    state._lastBD=null;
+  }
+  render();
+}
+function applyPreset(k){state.dayBreaks=new Set(PRESETS[k]||[]); render()}
+function setView(v){state.viewMode=v; render()}
+function setMode(m){state.calcMode=m; render()}
+
+render();
+</script>
+</body>
+</html>
