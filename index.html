@@ -36,7 +36,7 @@ html, body {
 }
 
 /* NAVBAR */
-.navbar { background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.navbar { background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 32px; display: flex; align-items: center; justify-content: flex-start; gap: 24px; position: sticky; top: 0; z-index: 50; }
 .nav-left { display: flex; align-items: center; gap: 14px; }
 .logo-hex { width: 44px; height: 50px; position: relative; }
 .logo-hex svg { width: 100%; height: 100%; display: block; }
@@ -135,6 +135,12 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .act-input:focus { border-color:var(--green); outline:none; box-shadow:0 0 0 2px rgba(30,92,64,.10); }
 .act-input.has-val { border-color:var(--green); background:#EAF4EE; color:var(--green); }
 .act-input.invalid { border-color:#D04020; background:#FFF0EE; color:#D04020; }
+.act-input.speed-warn { border-color:#C0341A; background:#FBE3DD; color:#C0341A; box-shadow:0 0 0 2px rgba(192,52,26,.18); font-weight:700; }
+.speed-banner { position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:400; max-width:520px; width:calc(100% - 32px); background:#FBE3DD; border:1.5px solid #C0341A; border-radius:8px; padding:14px 18px; box-shadow:0 8px 28px rgba(0,0,0,.16); font-family:var(--font); animation:sbIn .25s ease; }
+.speed-banner .sb-title { font-size:13px; font-weight:700; color:#8A2414; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+.speed-banner .sb-msg { font-size:12.5px; color:#5A2418; line-height:1.5; }
+.speed-banner .sb-close { margin-top:10px; font-family:var(--font); font-size:12px; font-weight:600; padding:6px 14px; border:1px solid #C0341A; background:#fff; color:#C0341A; border-radius:4px; cursor:pointer; }
+@keyframes sbIn { from{opacity:0;transform:translate(-50%,-8px)} to{opacity:1;transform:translate(-50%,0)} }
 
 /* PERFORMANCE BADGE (faster/slower vs stima) */
 .pf-badge { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap; }
@@ -143,17 +149,17 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .pf-badge.neutral { background:var(--bg-alt); color:var(--ink3); }
 
 /* REGISTER CENTRAL BUTTON */
-.reg-main-wrap { display:flex; align-items:center; gap:12px; margin-top:18px; padding:14px 18px; background:#fff; border:2px solid var(--green); border-radius:6px; flex-wrap:wrap; }
-.reg-main-btn { padding:12px 22px; font-family:var(--font); font-size:14px; font-weight:700; border:none; border-radius:6px; cursor:pointer; transition:all .12s; white-space:nowrap; }
+.reg-main-wrap { display:flex; align-items:center; gap:14px; margin-top:18px; padding:14px 18px; background:#fff; border:2px solid var(--green); border-radius:6px; flex-wrap:wrap; }
+.reg-main-btn { flex:1; min-height:60px; padding:18px 28px; font-family:var(--font); font-size:17px; font-weight:700; border:none; border-radius:6px; cursor:pointer; transition:all .12s; white-space:nowrap; }
 .reg-main-btn.s-arr { background:var(--green); color:#fff; }
 .reg-main-btn.s-arr:hover { background:var(--green-hover); }
 .reg-main-btn.s-dep { background:#D06020; color:#fff; }
 .reg-main-btn.s-dep:hover { background:#B05010; }
 .reg-main-btn.s-done { background:var(--bg-alt); color:var(--ink3); cursor:default; font-size:13px; border:1px solid var(--line2); }
-.undo-btn { padding:10px 16px; font-family:var(--font); font-size:12px; font-weight:600; background:none; border:1px solid var(--line2); border-radius:4px; color:var(--ink3); cursor:pointer; transition:all .12s; white-space:nowrap; }
+.undo-btn { margin-left:auto; padding:12px 18px; font-family:var(--font); font-size:13px; font-weight:600; background:none; border:1px solid var(--line2); border-radius:4px; color:var(--ink3); cursor:pointer; transition:all .12s; white-space:nowrap; }
 .undo-btn:hover:not([disabled]) { border-color:var(--red); color:var(--red); }
 .undo-btn[disabled] { opacity:.35; cursor:default; }
-.reg-next-info { font-size:12px; color:var(--ink3); line-height:1.5; }
+.reg-next-info { flex-basis:100%; font-size:12px; color:var(--ink3); line-height:1.5; }
 
 /* DAY VIEW */
 .day-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 16px; overflow: hidden; }
@@ -202,6 +208,56 @@ footer { background: var(--bg-dark); color: var(--ink4); padding: 24px 32px; tex
 footer a { color: var(--green-light); text-decoration: none; font-weight: 500; }
 footer a:hover { color: #fff; }
 
+
+/* === MODALITÀ REGISTRAZIONE (schermo intero, ottimizzata pollice) === */
+.reg-screen { position:fixed; inset:0; z-index:300; background:var(--bg); display:flex; flex-direction:column; font-family:var(--font); overflow-y:auto; }
+.reg-top { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:5; }
+.reg-back { font-family:var(--font); font-size:14px; font-weight:700; padding:12px 18px; border:1.5px solid var(--ink2); background:#fff; color:var(--ink); border-radius:8px; cursor:pointer; }
+.reg-top-title { font-size:13px; font-weight:600; color:var(--ink3); letter-spacing:.02em; text-transform:uppercase; }
+.reg-body { flex:1; display:flex; flex-direction:column; gap:16px; padding:20px 18px 28px; max-width:680px; width:100%; margin:0 auto; }
+.reg-where { text-align:center; }
+.reg-where .lbl { font-size:13px; color:var(--ink3); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+.reg-where .now { font-size:30px; font-weight:800; color:var(--ink); line-height:1.1; margin-top:4px; }
+.reg-where .nxt { font-size:18px; font-weight:600; color:var(--green); margin-top:6px; }
+.reg-eta { display:flex; gap:14px; flex-wrap:wrap; }
+.reg-eta-card { flex:1; min-width:150px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; text-align:center; }
+.reg-eta-card .k { font-size:12px; color:var(--ink3); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+.reg-eta-card .v { font-size:26px; font-weight:800; margin-top:6px; line-height:1; }
+.reg-eta-card .sub { font-size:12px; color:var(--ink3); margin-top:5px; }
+.reg-bigbtn { width:100%; min-height:190px; border:none; border-radius:16px; font-family:var(--font); font-size:28px; font-weight:800; color:#fff; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,.14); transition:transform .08s; line-height:1.25; padding:24px; }
+.reg-bigbtn:active { transform:scale(.98); }
+.reg-bigbtn.arr { background:var(--green); }
+.reg-bigbtn.dep { background:#D06020; }
+.reg-bigbtn.done { background:var(--bg-alt); color:var(--ink3); box-shadow:none; cursor:default; font-size:20px; min-height:96px; }
+.reg-confirm { background:#EAF4EE; border:1.5px solid var(--green); border-radius:10px; padding:14px 16px; }
+.reg-confirm.has-warn { background:#FBE3DD; border-color:#C0341A; }
+.reg-warn { margin-top:8px; padding:8px 10px; background:#fff; border:1px solid #C0341A; border-radius:6px; font-size:12.5px; color:#8A2414; font-weight:600; line-height:1.4; }
+.reg-confirm .ct { font-size:14px; font-weight:700; color:var(--green-dark); text-align:center; }
+.reg-adjust { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:12px; }
+.reg-adjust button { width:64px; height:56px; border-radius:10px; border:1.5px solid var(--green); background:#fff; color:var(--green-dark); font-size:24px; font-weight:800; font-family:var(--font); cursor:pointer; }
+.reg-adjust .val { font-size:28px; font-weight:800; color:var(--ink); min-width:84px; text-align:center; }
+.reg-settime { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+.reg-settime .rst-lbl { font-size:12px; color:var(--ink3); }
+.reg-settime .rst-input { width:78px; height:48px; text-align:center; font-size:20px; font-weight:700; font-family:var(--font); border:1.5px solid var(--line2); border-radius:8px; color:var(--ink); }
+.reg-settime .rst-input.invalid { border-color:var(--red); background:#FFF0EE; color:var(--red); }
+.reg-settime .rst-ok { height:48px; padding:0 18px; border:none; border-radius:8px; background:var(--green); color:#fff; font-size:14px; font-weight:700; font-family:var(--font); cursor:pointer; }
+.reg-undo { width:100%; margin-top:10px; padding:14px; border:1px solid var(--line2); background:#fff; color:var(--red); border-radius:10px; font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; }
+.reg-day { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+.reg-day .dt { font-size:13px; font-weight:700; color:var(--ink2); margin-bottom:10px; }
+.reg-day-btns { display:flex; gap:10px; flex-wrap:wrap; }
+.reg-day-btns button { flex:1; min-width:130px; min-height:56px; border-radius:10px; font-family:var(--font); font-size:14px; font-weight:700; cursor:pointer; padding:10px; }
+.reg-stop { border:1.5px solid #D06020; background:#fff; color:#B05010; }
+.reg-stop.on { background:#D06020; color:#fff; }
+.reg-cont { border:1.5px solid var(--green); background:#fff; color:var(--green-dark); }
+.reg-cont.on { background:var(--green); color:#fff; }
+.reg-progress { text-align:center; font-size:13px; color:var(--ink3); font-weight:600; }
+.reg-fulltable { text-align:center; }
+.reg-fulltable button { font-family:var(--font); font-size:13px; font-weight:600; padding:12px 20px; border:1px solid var(--line2); background:#fff; color:var(--ink2); border-radius:8px; cursor:pointer; }
+.reg-enter-btn { font-family:var(--font); font-size:13px; font-weight:700; padding:8px 16px; border:none; background:#D06020; color:#fff; border-radius:6px; cursor:pointer; }
+.reg-entry-band { padding:14px 32px; background:var(--bg); border-bottom:1px solid var(--line); }
+.reg-entry-big { display:inline-flex; align-items:center; text-align:left; min-height:84px; padding:0 30px; border:none; border-radius:10px; background:#D06020; color:#fff; font-family:var(--font); font-size:19px; font-weight:800; cursor:pointer; box-shadow:0 3px 10px rgba(208,96,32,.18); transition:background .12s; }
+.reg-entry-big:hover { background:#B85015; }
+
 /* Approccio "foglio desktop fisso": viewport bloccato a 1280, pinch-zoom + pan nativi.
    Nessun override mobile: il layout deve restare identico a desktop su qualsiasi viewport. */
 </style>
@@ -221,7 +277,18 @@ footer a:hover { color: #fff; }
       <div class="brand">Alpi 4000</div>
     </a>
   </div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <span id="nav-counter" style="font-size:11px;font-weight:600;color:var(--ink4);padding:4px 8px;background:var(--bg-alt);border-radius:999px;display:none"></span>
+    <span id="save-indicator" style="font-size:11px;color:var(--ink4);font-weight:500;min-width:60px;text-align:right;transition:color .4s"></span>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(this)">
+    <button onclick="document.getElementById('import-file').click()" style="font-family:var(--font);font-size:12px;font-weight:600;padding:8px 14px;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:4px;cursor:pointer" title="Carica pianificazione da file JSON">📂 Importa</button>
+    <button onclick="exportJSON()" style="font-family:var(--font);font-size:12px;font-weight:600;padding:8px 14px;border:none;background:var(--green);color:#fff;border-radius:4px;cursor:pointer" title="Salva pianificazione come file JSON">💾 Esporta</button>
+    <button onclick="resetData()" style="font-family:var(--font);font-size:12px;font-weight:600;padding:8px 14px;border:1px solid var(--line2);background:#fff;color:var(--red);border-radius:4px;cursor:pointer" title="Cancella tutti i dati salvati e riparti da zero">⟳ Reset</button>
+  </div>
 </nav>
+<div class="reg-entry-band">
+  <button onclick="toggleRegMode()" class="reg-entry-big" title="Apri la vista a schermo intero per registrare i passaggi col pollice durante la prova">▶ Apri modalità di registrazione</button>
+</div>
 
 <section class="hero">
   <div class="hero-bar">
@@ -305,8 +372,6 @@ PRESETS['Reset']=[];
 const TIME_LIMIT=145; // ore dal via (regolamento)
 const BASE_DATE=new Date(2026,5,20); // 20 giugno 2026
 
-function stageRest(id){return state.stageRests[id]||0}
-
 // Calcola l'ora di ripartenza per un break di giornata (elapsed da start)
 function computeBreakDep(stageId,arrElapsed){
   const bd=state.breakDepartures[stageId];
@@ -386,6 +451,44 @@ function getNextTarget(){
   return null;
 }
 
+
+// === CONTROLLO PLAUSIBILITÀ VELOCITÀ ===
+// Mostra un banner non bloccante quando un orario registrato implica
+// una velocità media impossibile sulla tratta (probabile errore di battitura).
+function showWarnBanner(stageId,msg){
+  const stg=STAGES.find(s=>s.id===stageId);
+  const segName=stg?`${stg.from} → ${stg.to}`:`tappa ${stageId}`;
+  document.querySelectorAll('.speed-banner').forEach(b=>b.remove());
+  const div=document.createElement('div');
+  div.className='speed-banner';
+  div.innerHTML=`<div class="sb-title">⚠️ Verifica l'orario inserito</div>
+    <div class="sb-msg"><b>${segName}</b> — ${msg} Il dato è stato comunque salvato: correggilo nei campi Part./Arr. se è sbagliato.</div>
+    <button class="sb-close" onclick="this.parentElement.remove()">Ho capito</button>`;
+  document.body.appendChild(div);
+  setTimeout(()=>{if(div.parentElement)div.remove();},9000);
+}
+
+// Dopo ogni registrazione: se è comparsa una NUOVA anomalia, mostra il banner una volta sola.
+// Chiave per riga+campo, così arrivo e ripartenza sono distinti.
+function flashSpeedWarnings(){
+  const active={};
+  for(const id in SPEED_WARN){
+    if(SPEED_WARN[id].arr) active[id+'_arr']=true;
+    if(SPEED_WARN[id].dep) active[id+'_dep']=true;
+  }
+  for(const k in _shownWarnings){ if(!active[k]) delete _shownWarnings[k]; }
+  for(const id in SPEED_WARN){
+    for(const field of ['arr','dep']){
+      const w=SPEED_WARN[id][field];
+      if(w&&!_shownWarnings[id+'_'+field]){
+        _shownWarnings[id+'_'+field]=true;
+        showWarnBanner(+id,w.msg);
+        return; // un banner alla volta
+      }
+    }
+  }
+}
+
 function registerNext(){
   const target=getNextTarget();
   if(!target) return;
@@ -398,6 +501,7 @@ function registerNext(){
   }
   state.lastRegistered={...target};
   render();
+  flashSpeedWarnings();
 }
 
 // Trova l'ultimo campo compilato nella sequenza (ordine inverso)
@@ -434,6 +538,7 @@ function updateActualStart(){
   el.classList.remove('invalid');
   state.actualStart=val||null;
   render();
+  flashSpeedWarnings();
 }
 
 function fmtClock(elapsedH){
@@ -477,6 +582,7 @@ function parseClockToElapsed(timeStr,expectedElapsed){
 // Pass 1: pf cumulativo piatto | Pass 2: corregge futuri con decay per-giorno
 function computeActualTimes(allT,days){
   const isBreak=id=>state.dayBreaks.has(id);
+  const _warnAcc={};
   // prevDep iniziale: usa partenza effettiva se registrata
   let prevDep=state.actualStart?Math.max(0,parseClockToElapsed(state.actualStart,0)||0):0;
   let cumulActual=0,cumulPlanned=0;
@@ -488,6 +594,8 @@ function computeActualTimes(allT,days){
     if(at.arr){
       const arrEl=parseClockToElapsed(at.arr,prevDep);
       if(arrEl===null||arrEl<prevDep-0.05){
+        // Arrivo precedente alla partenza dal punto prima: impossibile (tempo di marcia negativo)
+        (_warnAcc[s.id]||(_warnAcc[s.id]={})).arr={kind:'time',msg:`L'orario di arrivo è precedente alla partenza dal punto precedente: la tappa risulterebbe percorsa in tempo negativo.`};
         const pf=cumulPlanned>0?cumulPlanned/cumulActual:1;
         const arr=prevDep+pm/pf;
         const dep=brk?computeBreakDep(s.id,arr):arr+stageRest(s.id);
@@ -496,10 +604,26 @@ function computeActualTimes(allT,days){
       const rideTime=Math.max(arrEl-prevDep,0);
       cumulActual+=Math.max(rideTime,0.05); cumulPlanned+=pm;
       const pf=cumulPlanned/cumulActual;
+      // CONTROLLO 1 — velocità media implicita su questa tratta (km / ore di movimento)
+      const impliedKmh=rideTime>0.01?(s.km/rideTime):999;
+      if(impliedKmh<SPEED_MIN_KMH||impliedKmh>SPEED_MAX_KMH)
+        (_warnAcc[s.id]||(_warnAcc[s.id]={})).arr={kind:'speed',kmh:Math.round(impliedKmh),msg:`Questo arrivo implica una media di ${Math.round(impliedKmh)} km/h sulla tratta, ${impliedKmh>SPEED_MAX_KMH?'troppo alta':'troppo bassa'} per essere reale.`};
       let depEl;
       if(at.dep){
         const dp=parseClockToElapsed(at.dep,arrEl);
-        depEl=(dp!==null&&dp>=arrEl)?dp:(brk?computeBreakDep(s.id,arrEl):arrEl+stageRest(s.id));
+        if(dp!==null&&dp>=arrEl){
+          depEl=dp;
+          // CONTROLLO 2 — sosta (arrivo → ripartenza) assurdamente lunga
+          const restH=depEl-arrEl;
+          const restMax=brk?18:5; // notte: 18h, checkpoint intermedio: 5h
+          if(restH>restMax)
+            (_warnAcc[s.id]||(_warnAcc[s.id]={})).dep={kind:'rest',msg:`Sosta di ${fmtT(restH)} a questo punto: insolitamente lunga, possibile errore nell'orario di ripartenza.`};
+        } else {
+          // CONTROLLO 3 — ripartenza precedente all'arrivo: impossibile
+          depEl=brk?computeBreakDep(s.id,arrEl):arrEl+stageRest(s.id);
+          if(dp!==null)
+            (_warnAcc[s.id]||(_warnAcc[s.id]={})).dep={kind:'rest',msg:`L'orario di ripartenza è precedente all'arrivo: non puoi ripartire prima di essere arrivato.`};
+        }
       } else depEl=brk?computeBreakDep(s.id,arrEl):arrEl+stageRest(s.id);
       prevDep=depEl;
       return{arr:arrEl,dep:depEl,isActual:true,rideTime,pf};
@@ -547,6 +671,7 @@ function computeActualTimes(allT,days){
   }
 
   const globalPf=cumulPlanned>0?cumulPlanned/cumulActual:1;
+  SPEED_WARN=_warnAcc;
   return{stages:raw,pf:globalPf,dayPfs,realDecay};
 }
 
@@ -559,11 +684,16 @@ function updateActual(id,field){
   el.classList.remove('invalid');
   state.actualTimes[id][field]=val||null;
   render();
+  flashSpeedWarnings();
 }
 
 // === PHYSICS (GPX segment-based) ===
 const G=9.81,RHO=1.1,CDA=0.40,CR=0.005,EFF=0.95;
 const V_DESC=30;
+// Controllo plausibilità velocità implicita per tappa (intercetta errori di battitura)
+const SPEED_MIN_KMH=5, SPEED_MAX_KMH=45;
+let SPEED_WARN={};      // {stageId: kmh} popolato da computeActualTimes
+let _shownWarnings={};  // {stageId: true} per evitare banner ripetuti sullo stesso errore
 // Precompute pedaling fraction per stage (segments with grade > -0.02)
 const PEDAL_FRAC={};
 for(let i=1;i<=N;i++){
@@ -693,6 +823,7 @@ const state={
   actualStart:null,         // "HH:MM" — partenza effettiva da Bormio (primo click tasto)
   lastRegistered:null,      // {id, field} — ultimo campo scritto dal tasto centrale
   _lastBD:null,             // trasferimento breakDep tra toggle
+  regMode:false,            // modalità registrazione a schermo intero
 };
 function mass(){return state.weightRider+state.weightBike}
 function zLabel(p){ if(p<53)return'Z1'; if(p<63)return'Z2 bassa'; if(p<73)return'Z2'; if(p<80)return'Z2 alta'; return'Z3' }
@@ -775,6 +906,192 @@ function renderHeroStats(days,totT,perfFactor,realDecay,totalRest){
   `;
 }
 
+
+// ============================================================
+// MODALITÀ REGISTRAZIONE — vista a schermo intero, ottimizzata pollice
+// ============================================================
+function toggleRegMode(){ state.regMode=!state.regMode; render(); }
+
+// Imposta un orario specifico (correzione manuale dentro la modalità registrazione)
+function setRegTime(id,field){
+  const inp=document.getElementById('regedit_'+id+'_'+field);
+  if(!inp) return;
+  const v=inp.value.trim();
+  if(v&&!/^\d{1,2}:\d{2}$/.test(v)){ inp.classList.add('invalid'); return; }
+  if(id===0) state.actualStart=v||null;
+  else { if(!state.actualTimes[id]) state.actualTimes[id]={}; state.actualTimes[id][field]=v||null; }
+  render();
+  flashSpeedWarnings();
+}
+
+// Aggiusta di ±N minuti l'ultimo orario registrato (o un campo specifico)
+function adjustTime(id,field,deltaMin){
+  let cur;
+  if(id===0){ cur=state.actualStart; }
+  else { cur=(state.actualTimes[id]||{})[field]; }
+  if(!cur||!/^\d{1,2}:\d{2}$/.test(cur)) return;
+  let [h,m]=cur.split(':').map(Number);
+  let tot=h*60+m+deltaMin;
+  tot=((tot%1440)+1440)%1440;
+  const nv=String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0');
+  if(id===0) state.actualStart=nv;
+  else { if(!state.actualTimes[id]) state.actualTimes[id]={}; state.actualTimes[id][field]=nv; }
+  render();
+}
+
+// Comando rapido: imposta/togli il fine-giornata sul waypoint corrente
+function quickToggleBreak(id){
+  const wasBreak=state.dayBreaks.has(id);
+  toggleBreak(id);
+  // Se ho APPENA aggiunto un fine-giornata, avviso che il piano va rivisto nel planner
+  if(!wasBreak && state.dayBreaks.has(id)){
+    const stg=STAGES.find(s=>s.id===id);
+    showPlanReminder(stg?stg.to:'questo punto');
+  }
+}
+
+// Avviso non bloccante: invita a rivedere la divisione giorni nel planner
+function showPlanReminder(name){
+  document.querySelectorAll('.speed-banner').forEach(b=>b.remove());
+  const div=document.createElement('div');
+  div.className='speed-banner';
+  div.style.background='#FFF4E0'; div.style.borderColor='#C8860A';
+  div.innerHTML=`<div class="sb-title" style="color:#7A5410">🛏 Fine-giornata impostato a ${name}</div>
+    <div class="sb-msg" style="color:#5A4410">Il piano è stato ricalcolato con ripartenza al mattino successivo. Le giornate seguenti NON sono state riorganizzate: appena puoi (es. alla sosta notturna) torna sul <b>Planner</b> e ridefinisci la divisione dei giorni come preferisci.</div>
+    <button class="sb-close" style="border-color:#C8860A;color:#7A5410" onclick="this.parentElement.remove()">Ho capito</button>`;
+  document.body.appendChild(div);
+  setTimeout(()=>{if(div.parentElement)div.remove();},11000);
+}
+
+function renderRegMode(allT,days,elapsed,perfFactor,totalRest){
+  const seq=buildSequence();
+  const target=getNextTarget();
+  const tot=seq.length;
+  const done=seq.filter(x=>x.id===0?!!state.actualStart:!!((state.actualTimes[x.id]||{})[x.field])).length;
+
+  // Previsione arrivo finale + margine sull'andatura reale.
+  // elapsed[N-1].arr è già il tempo trascorso dall'inizio fino all'arrivo finale,
+  // calcolato a catena con le soste intermedie e corretto dal fattore pf.
+  const finishEl=elapsed[N-1].arr;
+  const finishClock=fmtClock(finishEl);
+  const realMargin=TIME_LIMIT-finishEl;
+  const marginColor=realMargin>=8?'var(--green)':realMargin>=0?'#C8860A':'var(--red)';
+
+  // Contesto: dove sei e dove vai
+  let whereNow, whereNext, bigBtn, confirmBlock='', dayBlock='';
+  if(!target){
+    whereNow='Arrivo'; whereNext='Hai registrato tutti i passaggi';
+    bigBtn=`<button class="reg-bigbtn done" disabled>✓ Tutte le tappe registrate</button>`;
+  } else {
+    if(target.id===0){
+      whereNow=STAGES[0].from+' — Partenza';
+      whereNext='Pronto a partire';
+      bigBtn=`<button class="reg-bigbtn dep" onclick="registerNext()">▶ REGISTRA PARTENZA<br><span style="font-size:14px;font-weight:600">(ora attuale)</span></button>`;
+    } else {
+      const stg=STAGES.find(s=>s.id===target.id);
+      if(target.field==='arr'){
+        whereNow=`In viaggio verso`;
+        whereNext=stg.to;
+        bigBtn=`<button class="reg-bigbtn arr" onclick="registerNext()">● ARRIVATO a<br>${stg.to}</button>`;
+      } else {
+        whereNow=`Sosta a`;
+        whereNext=stg.to;
+        bigBtn=`<button class="reg-bigbtn dep" onclick="registerNext()">▶ RIPARTITO da<br>${stg.to}</button>`;
+      }
+    }
+  }
+
+  // Blocco conferma + aggiustamento ±1 min sull'ultimo registrato
+  const last=state.lastRegistered||getLastFilled();
+  if(last){
+    let lastVal, lastName;
+    if(last.id===0){ lastVal=state.actualStart; lastName='Partenza '+STAGES[0].from; }
+    else {
+      const stg=STAGES.find(s=>s.id===last.id);
+      lastVal=(state.actualTimes[last.id]||{})[last.field];
+      lastName=(last.field==='arr'?'Arrivo a ':'Ripartenza da ')+stg.to;
+    }
+    if(lastVal){
+      const w=last.id!==0&&SPEED_WARN[last.id]?(SPEED_WARN[last.id].arr||SPEED_WARN[last.id].dep):null;
+      const warnHtml=w?`<div class="reg-warn">⚠️ ${w.msg}</div>`:'';
+      confirmBlock=`<div class="reg-confirm${w?' has-warn':''}">
+        <div class="ct">${lastName}: registrato alle ${lastVal}</div>
+        ${warnHtml}
+        <div class="reg-adjust">
+          <button onclick="adjustTime(${last.id},'${last.field}',-1)">−1</button>
+          <span class="val">${lastVal}</span>
+          <button onclick="adjustTime(${last.id},'${last.field}',1)">+1</button>
+        </div>
+        <div class="reg-settime">
+          <span class="rst-lbl">oppure imposta l'ora esatta:</span>
+          <input id="regedit_${last.id}_${last.field}" type="text" value="${lastVal}" maxlength="5" placeholder="HH:MM" class="rst-input">
+          <button class="rst-ok" onclick="setRegTime(${last.id},'${last.field}')">✓ Conferma</button>
+        </div>
+        <button class="reg-undo" onclick="undoRegister()">↺ Annulla questo passaggio</button>
+      </div>`;
+    }
+  }
+
+  // Rimodulazione giorni rapida sul prossimo waypoint con arrivo
+  if(target && target.id!==0){
+    const stg=STAGES.find(s=>s.id===target.id);
+    if(stg.id!==N){
+      const isBreak=state.dayBreaks.has(stg.id);
+      dayBlock=`<div class="reg-day">
+        <div class="dt">Divisione giorni — a ${stg.to} vuoi:</div>
+        <div class="reg-day-btns">
+          <button class="reg-stop ${isBreak?'on':''}" onclick="quickToggleBreak(${stg.id})">${isBreak?'✓ Fine giornata qui':'🛏 Fermati qui (fine giornata)'}</button>
+          <button class="reg-cont ${!isBreak?'on':''}" onclick="${isBreak?`quickToggleBreak(${stg.id})`:'void(0)'}">${!isBreak?'✓ Prosegui oltre':'▶ Prosegui oltre'}</button>
+        </div>
+      </div>`;
+    }
+  }
+
+  const nextEta = (target && target.id!==0 && target.field==='arr')
+    ? fmtClock(elapsed[STAGES.findIndex(s=>s.id===target.id)].arr)
+    : (target && target.id!==0 && target.field==='dep')
+      ? fmtClock(elapsed[STAGES.findIndex(s=>s.id===target.id)].dep)
+      : '—';
+
+  document.getElementById('app').innerHTML=`
+  <div class="reg-screen">
+    <div class="reg-top">
+      <button class="reg-back" onclick="toggleRegMode()">← Planner</button>
+      <span class="reg-top-title">Modalità registrazione</span>
+      <span style="width:90px"></span>
+    </div>
+    <div class="reg-body">
+      <div class="reg-where">
+        <div class="lbl">${whereNow}</div>
+        <div class="now">${whereNext}</div>
+        ${target&&target.id!==0?`<div class="nxt">${target.field==='arr'?'arrivo previsto ':'ripartenza prevista '}${nextEta}</div>`:''}
+      </div>
+
+      <div class="reg-eta">
+        <div class="reg-eta-card">
+          <div class="k">Arrivo finale previsto</div>
+          <div class="v" style="color:var(--ink)">${finishClock}</div>
+          <div class="sub">a ${STAGES[N-1].to}, sull'andatura attuale</div>
+        </div>
+        <div class="reg-eta-card">
+          <div class="k">Margine su 145h</div>
+          <div class="v" style="color:${marginColor}">${realMargin>=0?'+':''}${fmtT(Math.abs(realMargin))}</div>
+          <div class="sub">${realMargin>=0?'dentro il limite':'oltre il limite'}</div>
+        </div>
+      </div>
+
+      ${bigBtn}
+      ${confirmBlock}
+      ${dayBlock}
+
+      <div class="reg-progress">${done}/${tot} passaggi registrati</div>
+      <div class="reg-fulltable">
+        <button onclick="toggleRegMode()">Per correzioni manuali fini → torna al Planner</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 function render(){
   const allT=computeTimes(), days=computeDays(allT);
   const {stages:elapsed, pf:perfFactor, dayPfs, realDecay}=computeActualTimes(allT,days);
@@ -782,6 +1099,13 @@ function render(){
   allT.forEach(t=>{totT.min+=t.min;totT.med+=t.med;totT.max+=t.max});
   // totalRest include pause notturne: elapsed_arrivo_finale - somma_pedalata
   const totalRest=Math.max(0,elapsed[N-1].arr-totT.med);
+  // MODALITÀ REGISTRAZIONE: vista a schermo intero, poi termina
+  if(state.regMode){
+    renderRegMode(allT,days,elapsed,perfFactor,totalRest);
+    (()=>{const seq=buildSequence();const tot=seq.length;const dn=seq.filter(x=>x.id===0?!!state.actualStart:!!((state.actualTimes[x.id]||{})[x.field])).length;const el=document.getElementById('nav-counter');if(el){el.style.display='none';}})();
+    saveState();
+    return;
+  }
   const loads=days.map(d=>d.load), cvv=cv(loads);
   const meanL=loads.reduce((a,b)=>a+b,0)/loads.length;
   const maxL=Math.max(...loads), minL=Math.min(...loads);
@@ -811,19 +1135,29 @@ function render(){
       </div>`;
   if(state.calcMode==='A'){
     html+=`<div class="params-grid">
-      <div class="param-item"><label>Vel. pianura — Giorno 1 (km/h) ${tip('Velocità media su tratti pianeggianti il primo giorno. Es: 25 km/h su strada, 20 su gravel. Cala nei giorni successivi secondo la Fatica.')}</label><input type="number" value="${state.vFlat}" min="10" max="45" step="0.5" onchange="state.vFlat=+this.value;render()"></div>
+      <div class="param-item"><label>Vel. pianura — Giorno 1 (km/h) ${tip('Velocità media sui tratti pianeggianti il primo giorno. Riferimento: 24-26 km/h su strada asfaltata con bici carica. Cala nei giorni successivi secondo il parametro Fatica.')}</label><input type="number" value="${state.vFlat}" min="10" max="45" step="0.5" onchange="state.vFlat=+this.value;render()"></div>
       <div class="param-item"><label>VAM salita — Giorno 1 (m/h) ${tip('Velocità Ascensionale Media il primo giorno. 800 m/h = ~13 km/h su 6%. Su randonnée multi-day aspettati 600-750 m/h.')}</label><input type="number" value="${state.vam}" min="200" max="1500" step="50" onchange="state.vam=+this.value;render()"></div>
       <div class="param-item"><label>Vel. discesa (km/h) ${tip('Velocità media in discesa su strade alpine con bici carica. 30 km/h è conservativo ma realistico.')}</label><input type="number" value="${V_DESC}" disabled></div>
-      <div class="param-item"><label>Fatica (%/giorno) ${tip('Decadimento cumulativo: ogni giorno VAM e velocità calano di questa %. Es: 3% → G1=100%, G2=97%, G3=94%.')}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
-    </div>`;
+      <div class="param-item"><label>Fatica (%/giorno) ${tipFatica()}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+    </div>
+    ${(()=>{const[pc,pf]=powerClimbFlat();return `<div style="margin-top:14px;padding:10px 14px;background:var(--green-bg);border:1px solid #C8E0D3;border-radius:4px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--green-dark);font-weight:600">Sul tracciato:</span>
+      <span style="font-size:16px;font-weight:700;color:var(--green)">~${estimateAvgPower()}W medi</span>
+      <span style="font-size:13px;color:var(--ink3)">salita ~${Math.round(pc)}W · piano ~${Math.round(pf)}W ${tip('Potenza media equivalente (ponderata sul tempo, come Strava) ricavata da velocità e VAM. La potenza in salita è il fattore che determina di più il tempo totale: per far coincidere i tre modelli, allinea questo valore, non la sola media.')}</span>
+    </div>`})()}`;
   } else if(state.calcMode==='B'){
     const vamEquiv=Math.round(state.avgPower*1.60*EFF/(mass()*G*(0.07+CR))*3.6*70);
     html+=`<div class="params-grid">
-      <div class="param-item"><label>Potenza media di pedalata (W) ${tip('La potenza media quando pedali attivamente. Il modello applica ×1.60 in salita e ×0.80 in piano per simulare la distribuzione reale dello sforzo. Esempio: 130W medi = ~208W in salita, ~104W in piano.')}</label><input type="number" value="${state.avgPower}" min="50" max="400" step="5" onchange="state.avgPower=+this.value;render()"><div style="font-size:11px;color:var(--ink3);margin-top:4px">≈ ${vamEquiv} m/h VAM su 7% (G1)</div></div>
+      <div class="param-item"><label>Potenza media di pedalata (W) ${tip('Potenza media quando pedali attivamente. Il modello la ridistribuisce: ×1.60 in salita e ×0.80 in piano (es: 130W medi → ~208W salita, ~104W piano), perché su pendenza si spinge di più. Sulle discese la velocità è già limitata a V_desc, quindi la potenza non incide su quei tratti.')}</label><input type="number" value="${state.avgPower}" min="50" max="400" step="5" onchange="state.avgPower=+this.value;render()"><div style="font-size:11px;color:var(--ink3);margin-top:4px">≈ ${vamEquiv} m/h VAM su 7% (G1)</div></div>
       <div class="param-item"><label>Peso ciclista (kg) ${tip('Il tuo peso corporeo.')}</label><input type="number" value="${state.weightRider}" min="40" max="150" step="1" onchange="state.weightRider=+this.value;render()"></div>
       <div class="param-item"><label>Peso bici carica (kg) ${tip('Bici con borse, borracce, ricambi. Randonneur bikepacking: 12-18 kg.')}</label><input type="number" value="${state.weightBike}" min="5" max="30" step="0.5" onchange="state.weightBike=+this.value;render()"></div>
       <div class="param-item"><label>Vel. discesa (km/h) ${tip('Velocità media in discesa su strade alpine con bici carica.')}</label><input type="number" value="${V_DESC}" disabled></div>
-      <div class="param-item"><label>Fatica (%/giorno) ${tip('Decadimento cumulativo: ogni giorno la potenza cala di questa %. Es: 3% → G2=97%, G3=94%.')}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+      <div class="param-item"><label>Fatica (%/giorno) ${tipFatica()}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+    </div>
+    <div style="margin-top:14px;padding:10px 14px;background:var(--green-bg);border:1px solid #C8E0D3;border-radius:4px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--green-dark);font-weight:600">Sul tracciato:</span>
+      <span style="font-size:16px;font-weight:700;color:var(--green)">~${estimateAvgPower()}W medi</span>
+      <span style="font-size:13px;color:var(--ink3)">salita ${Math.round(state.avgPower*1.60)}W · piano ${Math.round(state.avgPower*0.80)}W · VAM ~${estimateAvgVAM()} m/h ${tip('Media ponderata sul tempo (come Strava): risulta vicina alla potenza di pedalata impostata, leggermente abbassata dai tratti in discesa. La potenza in salita (×1.60) è il driver principale del tempo totale.')}</span>
     </div>`;
   } else {
     // === MODE C: FTP + Peso ===
@@ -834,14 +1168,14 @@ function render(){
       <div class="param-item"><label>Peso ciclista (kg) ${tip('Il tuo peso corporeo.')}</label><input type="number" value="${state.weightRider}" min="40" max="150" step="1" onchange="state.weightRider=+this.value;render()"></div>
       <div class="param-item"><label>Peso bici carica (kg) ${tip('Peso bici con borse, borracce, ricambi.')}</label><input type="number" value="${state.weightBike}" min="5" max="30" step="0.5" onchange="state.weightBike=+this.value;render()"></div>
       <div class="param-item"><label>Vel. discesa (km/h) ${tip('Velocità media in discesa su strade alpine.')}</label><input type="number" value="${V_DESC}" disabled></div>
-      <div class="param-item"><label>Fatica (%/giorno) ${tip('Decadimento cumulativo: ogni giorno le potenze calano di questa %.')}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
+      <div class="param-item"><label>Fatica (%/giorno) ${tipFatica()}</label><input type="number" value="${state.fatigueDecay}" min="0" max="15" step="0.5" onchange="state.fatigueDecay=+this.value;render()"></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
       <div>
         <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap">
           <span style="font-size:16px;font-weight:700;color:var(--green)">${state.intensityClimb}% FTP</span>
           <span style="font-size:13px;color:var(--ink2)">${Math.round(pClimb)}W in salita</span>
-          ${tip('Intensità in salita (pendenza > 1.5%). Multi-day endurance: 70-80% FTP. A 75% con FTP 275 = 206W.')}
+          ${tip('Intensità in salita (pendenza >1.5%). Per eventi di un giorno: 70-80% FTP. Per ultra-endurance di più giorni le intensità sostenibili scendono molto: 45-55% FTP è realistico per un percorso di 60+ ore. Imposta valori troppo alti e la stima diventa ottimistica: controlla la potenza media stimata qui sotto e confrontala con i tuoi dati storici.')}
         </div>
         <input type="range" min="55" max="90" step="1" value="${state.intensityClimb}" oninput="state.intensityClimb=+this.value;render()" style="width:100%">
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-top:4px"><span>55%</span><span>Intensità salita</span><span>90%</span></div>
@@ -850,11 +1184,16 @@ function render(){
         <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap">
           <span style="font-size:16px;font-weight:700;color:var(--green)">${state.intensityFlat}% FTP</span>
           <span style="font-size:13px;color:var(--ink2)">${Math.round(pFlat)}W in piano</span>
-          <span class="tip" title="Intensità in pianura (pendenza < 1.5%). In endurance si sta più rilassati: 50-65% FTP. A 55% con FTP 275 = 151W → ~25 km/h.">?</span>
+          ${tip('Intensità in pianura (pendenza <1.5%). Per eventi di 1 giorno: 50-65% FTP. Per ultra-endurance 3+ giorni: 35-45%. La potenza media stimata sotto tiene conto del tracciato reale.')}
         </div>
         <input type="range" min="40" max="75" step="1" value="${state.intensityFlat}" oninput="state.intensityFlat=+this.value;render()" style="width:100%">
         <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-top:4px"><span>40%</span><span>Intensità piano</span><span>75%</span></div>
       </div>
+    </div>
+    <div style="margin-top:14px;padding:10px 14px;background:var(--green-bg);border:1px solid #C8E0D3;border-radius:4px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--green-dark);font-weight:600">Sul tracciato:</span>
+      <span style="font-size:18px;font-weight:700;color:var(--green)">~${estimateAvgPower()}W medi</span>
+      <span style="font-size:13px;color:var(--ink3)">salita ${Math.round(pClimb)}W · piano ${Math.round(pFlat)}W · VAM ~${estimateAvgVAM()} m/h ${tip('Media ponderata sul tempo come Strava. Confrontala con la tua media storica: se supera del 10%+ quella di eventi simili, abbassa le intensità.')}</span>
     </div>`;
   }
   html+=`<div class="params-note">2430 segmenti GPX · Forchetta ±5%/-10% · Fatica -${state.fatigueDecay}%/g cumulativo · V_discesa ${V_DESC} km/h · CdA 0.40 · Cr 0.005 · ρ 1.1 · η 0.95</div>
@@ -866,12 +1205,12 @@ function render(){
   const budgetPct=Math.min(100,Math.round(totElapsed/TIME_LIMIT*100));
   const budgetColor=remaining<0?'var(--red)':remaining<10?'var(--amber)':'var(--green)';
   const deadlineTxt=fmtClock(TIME_LIMIT);
-  html+=`<div class="section">
+  html+=`  <div class="section">
     <div class="section-head">
       <div class="bar"></div>
       <div>
         <h2>Budget tempi</h2>
-        <p>Tempo limite: <b>145 ore</b> dal via (regolamento Alpi 4000). Inserisci l'ora di partenza pianificata; registra i passaggi reali con il tasto verde.</p>
+        <p>Tempo limite: <b>145 ore</b> dal via (regolamento Alpi 4000). ${tip('Le 145 ore sono il limite per l\'omologazione BRM (Brevet Randonneurs Mondiaux), la più prestigiosa. Chi arriva oltre le 145h ma entro la finestra successiva prevista dall\'organizzazione ottiene la sola omologazione BRI (Brevet Randonneurs Italiani). Oltre quel termine non si ottiene alcuna omologazione. Il conteggio parte dalla TUA partenza individuale, non dall\'apertura delle partenze.')} Inserisci l'ora di partenza pianificata; registra i passaggi reali con il tasto verde.</p>
       </div>
     </div>
     <div class="panel">
@@ -907,44 +1246,16 @@ function render(){
       </div>
       ${remaining<0?`<div style="margin-top:12px;padding:10px 16px;background:#F5E1DC;border:1px solid #D4A09A;border-radius:4px;font-size:13px;color:#8A3322;font-weight:600">⚠ Sforamento di ${fmtT(Math.abs(remaining))} sul limite regolamentare. Ridurre le soste o aumentare le performance stimate.</div>`:''}
       ${(()=>{
-        const nxt=getNextTarget();
-        const hasUndo=!!(state.lastRegistered||getLastFilled());
-        let btnHtml, nextInfo='';
-        if(!nxt){
-          btnHtml=`<button class="reg-main-btn s-done" disabled>✓ Tutte le tappe registrate</button>`;
-        } else {
-          let label, cls;
-          if(nxt.id===0){
-            label='▲ Registra partenza — Bormio';
-            cls='s-dep';
-          } else {
-            const stg=STAGES.find(s=>s.id===nxt.id);
-            label=nxt.field==='arr'?`▼ Registra arrivo — ${stg.to}`:`▲ Registra partenza — ${stg.to}`;
-            cls=nxt.field==='arr'?'s-arr':'s-dep';
-          }
-          btnHtml=`<button class="reg-main-btn ${cls}" onclick="registerNext()">${label}</button>`;
-          const tot=buildSequence().length;
-          const done=buildSequence().filter(x=>{
-            if(x.id===0) return !!state.actualStart;
-            return !!((state.actualTimes[x.id]||{})[x.field]);
-          }).length;
-          nextInfo=`<span class="reg-next-info">${done}/${tot} passaggi registrati</span>`;
-        }
-        const undoAttr=hasUndo?'':'disabled';
-        const undoLabel=(()=>{
-          const t=state.lastRegistered||getLastFilled();
-          if(!t) return '↺ Annulla';
-          if(t.id===0) return `↺ Annulla — part. Bormio ${state.actualStart||''}`;
-          const stg=STAGES.find(s=>s.id===t.id);
-          const val=((state.actualTimes[t.id]||{})[t.field])||'';
-          return `↺ Annulla — ${t.field==='arr'?'arr.':'part.'} ${stg.to}${val?' '+val:''}`;
-        })();
-        return `<div class="reg-main-wrap">
-          ${btnHtml}
-          <button class="undo-btn" ${undoAttr} onclick="undoRegister()">${undoLabel}</button>
-          ${nextInfo}
-        </div>`;
+        const tot=buildSequence().length;
+        const done=buildSequence().filter(x=>x.id===0?!!state.actualStart:!!((state.actualTimes[x.id]||{})[x.field])).length;
+        return `<div style="margin-top:14px;font-size:13px;color:var(--ink3)">${done>0?'<b style=\'color:var(--green)\'>'+done+'/'+tot+'</b> passaggi registrati — usa il tasto <b>Apri modalità di registrazione</b> in alto per registrare durante la prova.':'Per registrare i passaggi durante la prova usa il tasto <b>Apri modalità di registrazione</b> in alto.'}</div>`;
       })()}
+      <div style="margin-top:14px;padding:12px 16px;background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+        <b>Dove si registrano i passaggi</b><br>
+        Durante la prova usa la <b>Modalità registrazione</b> (tasto qui sopra o in alto a destra): una vista a schermo intero, pensata per il pollice, con un tasto grande che segna partenza/arrivo/ripartenza e i tasti −1/+1 per rifinire l'orario.<br>
+        <b>Correzioni a mano:</b> in questa tabella puoi inserire o correggere qualsiasi orario direttamente nei campi <b>Part.</b> e <b>Arr.</b> di ogni tappa, in qualsiasi momento. Le due viste lavorano sugli stessi dati.<br>
+        <span style="color:var(--ink3)">Tutto resta salvato anche chiudendo e riaprendo la pagina sullo stesso dispositivo. Usa Esporta per portare i dati altrove.</span>
+      </div>
     </div>
   </div>`;
 
@@ -954,7 +1265,7 @@ function render(){
       <div class="bar"></div>
       <div>
         <h2>Pianificazione giorni</h2>
-        <p>Usa i preset per caricare configurazioni bilanciate automaticamente, oppure personalizza liberamente cliccando le forbici.</p>
+        <p>Usa i preset per caricare configurazioni bilanciate automaticamente, oppure personalizza liberamente cliccando le forbici. ${tip('Ogni riga è una tappa. Le FORBICI (Dividi) inseriscono un fine-giornata dopo quella tappa: lì si dorme e si riparte il mattino dopo. UNISCI rimuove il fine-giornata. Il campo SOSTA aggiunge minuti di pausa al checkpoint. Il riquadro Bilanciamento carico mostra quanto sono equilibrati i giorni tra loro: CV basso = giornate omogenee.')}</p>
       </div>
     </div>`;
 
@@ -962,7 +1273,7 @@ function render(){
     const bPct=Math.max(0,Math.min(100,100-cvv*200));
     const bC=bPct>70?'var(--green)':bPct>40?'var(--amber)':'var(--red)';
     html+=`<div class="balance-row">
-      <span class="balance-label">Bilanciamento carico</span>
+      <span class="balance-label">Bilanciamento carico ${tip('Misura quanto sono equilibrati i giorni fra loro in termini di carico (km + dislivello). CV è il coefficiente di variazione: più è basso, più le giornate sono omogenee. Sotto mostra il giorno più leggero (min), il più pesante (max) e la differenza tra i due.')}</span>
       <div class="balance-bar"><div class="balance-fill" style="width:${bPct}%;background:${bC}"></div></div>
       <span class="balance-meta"><b>CV ${(cvv*100).toFixed(1)}%</b></span>
       <span class="balance-meta">min <b>${Math.round(minL)}</b> · max <b>${Math.round(maxL)}</b> · Δ <b>${Math.round(maxL-minL)}</b></span>
@@ -988,7 +1299,7 @@ function render(){
       <span style="font-size:12px;color:var(--ink3);white-space:nowrap">Soste:</span>
       <input type="number" min="0" step="5" value="${state.defaultRestMin}" id="defRestInput" style="width:52px" onchange="state.defaultRestMin=Math.max(0,+this.value)" placeholder="0">
       <span style="font-size:11px;color:var(--ink4)">min</span>
-      <button onclick="applyDefaultRest()" style="padding:5px 10px;font-size:12px;font-family:var(--font);background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer">Applica a tutte</button>
+      <button onclick="applyDefaultRest()" style="padding:5px 10px;font-size:12px;font-family:var(--font);background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer" title="Imposta la sosta indicata su tutti i checkpoint intermedi in un colpo solo">Applica a tutte</button>
     </div>
   </div>`;
 
@@ -1053,13 +1364,13 @@ function render(){
           // Prima tappa di un giorno successivo: Part. da = dep del giorno precedente
           const prevLastId=days[di-1].stages[days[di-1].stages.length-1].id;
           const prevAt2=state.actualTimes[prevLastId]||{};
-          partDa=`<input id="act_dep_${prevLastId}" type="text" placeholder="HH:MM" value="${prevAt2.dep||''}" maxlength="5" class="act-input${prevAt2.dep?' has-val':''}" onchange="updateActual(${prevLastId},'dep')" style="width:54px">`;
+          partDa=`<input id="act_dep_${prevLastId}" type="text" placeholder="HH:MM" value="${prevAt2.dep||''}" maxlength="5" class="act-input${prevAt2.dep?((SPEED_WARN[prevLastId]&&SPEED_WARN[prevLastId].dep)?' speed-warn':' has-val'):''}" onchange="updateActual(${prevLastId},'dep')" style="width:54px" title="${(SPEED_WARN[prevLastId]&&SPEED_WARN[prevLastId].dep)?SPEED_WARN[prevLastId].dep.msg.replace(/"/g,'&quot;'):''}">`;
         } else {
           const prevS=day.stages[si-1];
           const prevAt2=state.actualTimes[prevS.id]||{};
-          partDa=`<input id="act_dep_${prevS.id}" type="text" placeholder="HH:MM" value="${prevAt2.dep||''}" maxlength="5" class="act-input${prevAt2.dep?' has-val':''}" onchange="updateActual(${prevS.id},'dep')" style="width:54px">`;
+          partDa=`<input id="act_dep_${prevS.id}" type="text" placeholder="HH:MM" value="${prevAt2.dep||''}" maxlength="5" class="act-input${prevAt2.dep?((SPEED_WARN[prevS.id]&&SPEED_WARN[prevS.id].dep)?' speed-warn':' has-val'):''}" onchange="updateActual(${prevS.id},'dep')" style="width:54px" title="${(SPEED_WARN[prevS.id]&&SPEED_WARN[prevS.id].dep)?SPEED_WARN[prevS.id].dep.msg.replace(/"/g,'&quot;'):''}">`;
         }
-        arrA=`<input id="act_arr_${s.id}" type="text" placeholder="HH:MM" value="${at.arr||''}" maxlength="5" class="act-input${at.arr?' has-val':''}" onchange="updateActual(${s.id},'arr')" style="width:54px">`;
+        arrA=`<input id="act_arr_${s.id}" type="text" placeholder="HH:MM" value="${at.arr||''}" maxlength="5" class="act-input${at.arr?((SPEED_WARN[s.id]&&SPEED_WARN[s.id].arr)?' speed-warn':' has-val'):''}" onchange="updateActual(${s.id},'arr')" style="width:54px" title="${(SPEED_WARN[s.id]&&SPEED_WARN[s.id].arr)?SPEED_WARN[s.id].arr.msg.replace(/"/g,'&quot;'):''}">`;
 
         // Badge orario stimato
         const isDone=el.isActual;
@@ -1090,7 +1401,7 @@ function render(){
 
         html+=`<div class="day-stage">
           <span class="id">${s.id}</span>
-          <div style="flex:1;min-width:120px"><div class="route"><span class="from">${s.from}</span><span class="arr">→</span><span class="to">${s.to}</span></div>${(()=>{const _cp={"P.so Bernina":"🥪💧","Vendrogno":"🥪💧","Rescaldina":"🍽️€ 🛏️ 🚿","Gorgonzola":"🥪💧 🛏️","Albano S.A.":"🍽️ 🛏️","Schilpario":"🍽️€ 🛏️ 🚿€","Bormio":"🍽️ 🛏️ 🚿 🛍️","Spormaggiore":"🍽️€ 🛏️ 🚿","Feltre":"🍽️ 🛏️ 🚿","Pieve di Cadore":"🍽️ 🛏️ 🚿","Rocca Pietore":"🍽️€ 🛏️ 🚿 🚌","Laces":"🍽️€","Bormio Arrivo":"🍽️ 🚿 🛍️"};const _s=_cp[s.to];return _s?`<div style="font-size:9px;margin-top:2px;opacity:0.75;white-space:nowrap;letter-spacing:0.3px;line-height:1;text-align:right">${_s}</div>`:''})()}</div>
+          <div style="flex:1;min-width:120px"><div class="route"><span class="from">${s.from}</span><span class="arr">→</span><span class="to">${s.to}</span></div>${(()=>{const _cp={"P.so Bernina":"🥪💧","Vendrogno":"🥪💧","Rescaldina":"🍽️€ 🛏️ 🚿","Gorgonzola":"🥪💧 🛏️","Albano S.A.":"🍽️ 🛏️","Schilpario":"🍽️€ 🛏️ 🚿€","Bormio":"🍽️ 🛏️ 🚿 🛍️","Spormaggiore":"🍽️€ 🛏️ 🚿","Feltre":"🍽️ 🛏️ 🚿","Pieve di Cadore":"🍽️ 🛏️ 🚿","Rocca Pietore":"🍽️€ 🛏️ 🚿 🚌","Laces":"🍽️","Bormio Arrivo":"🍽️ 🚿 🛍️"};const _s=_cp[s.to];return _s?`<div style="font-size:9px;margin-top:2px;opacity:0.75;white-space:nowrap;letter-spacing:0.3px;line-height:1;text-align:right">${_s}</div>`:''})()}</div>
           <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
             <span style="width:68px;text-align:right;font-weight:600;color:var(--ink);white-space:nowrap">${s.km} km</span>
             <span style="width:72px;text-align:right;font-weight:500;color:var(--ink3);white-space:nowrap">${fmt(s.elev)} m</span>
@@ -1173,9 +1484,196 @@ function render(){
     <p><b>Segmenti:</b> ogni ~500m classificato per pendenza reale. Modo A: VAM per salite &gt;2%, vel. pianura per piatto, 30 km/h per discese. Modo Strava: potenza media corretta per coasting ratio (dal profilo GPX per tappa).</p>
     <p><b>Forchetta:</b> variazione della performance ±5% (ott.) / nominale / -10% (cons.) su velocità o potenza. Riflette condizioni favorevoli vs fatica/vento. <b>Tempi netti</b> — non include soste ai checkpoint.</p>
     <p><b>Modo FTP:</b> intensità differenziata salita/piano. v = P·η / (m·g·(grad+Cr)) per salite, Newton per piano. La differenza di intensità riproduce il comportamento reale (si spinge di più in salita).</p>
+    <p><b>Perché i tre modelli non danno lo stesso tempo a parità di potenza media?</b> Perché la potenza media è la stessa, ma la sua <i>distribuzione</i> tra salita e piano cambia. Il tempo totale è dominato dalle salite (un quarto della distanza ma oltre metà del tempo): basta una differenza nei watt in salita per spostare il totale di ore. Per far convergere i modelli non allineare la potenza media, ma la <b>potenza in salita</b> (o la VAM): è quella che comanda il cronometro. I tre modi sono tre lenti indipendenti, non tre tarature dello stesso identico calcolo.</p>
   </div>`;
 
   document.getElementById('app').innerHTML=html;
+  // 4.1 — aggiorna counter passaggi navbar
+  (()=>{
+    const seq=buildSequence();
+    const tot=seq.length;
+    const done=seq.filter(x=>{
+      if(x.id===0) return !!state.actualStart;
+      return !!((state.actualTimes[x.id]||{})[x.field]);
+    }).length;
+    const el=document.getElementById('nav-counter');
+    if(el){
+      if(done>0){
+        el.textContent=done===tot?'✓ Completato':`${done}/${tot} passaggi`;
+        el.style.display='inline-block';
+        el.style.color=done===tot?'var(--green)':'var(--amber)';
+        el.style.background=done===tot?'var(--green-bg)':'#FFF8ED';
+      } else {
+        el.style.display='none';
+      }
+    }
+  })();
+  saveState();
+}
+
+
+// === PERSISTENZA LOCALE ===
+const STORAGE_KEY='alpi4000_planner_2026';
+
+function _stateToObj(){
+  return {
+    dayBreaks:[...state.dayBreaks],
+    calcMode:state.calcMode,
+    vFlat:state.vFlat,vam:state.vam,
+    weightRider:state.weightRider,weightBike:state.weightBike,
+    avgPower:state.avgPower,ftp:state.ftp,
+    intensityClimb:state.intensityClimb,intensityFlat:state.intensityFlat,
+    fatigueDecay:state.fatigueDecay,
+    defaultRestMin:state.defaultRestMin,
+    startHour:state.startHour,startMinute:state.startMinute,
+    defaultDepartureHour:state.defaultDepartureHour,
+    stageRests:state.stageRests,
+    breakDepartures:state.breakDepartures,
+    actualTimes:state.actualTimes,
+    actualStart:state.actualStart,
+    regMode:state.regMode,
+  };
+}
+
+function _applyObj(s){
+  if(!s) return;
+  if(s.dayBreaks!=null) state.dayBreaks=new Set(s.dayBreaks);
+  if(s.calcMode) state.calcMode=s.calcMode;
+  if(s.vFlat!=null) state.vFlat=s.vFlat;
+  if(s.vam!=null) state.vam=s.vam;
+  if(s.weightRider!=null) state.weightRider=s.weightRider;
+  if(s.weightBike!=null) state.weightBike=s.weightBike;
+  if(s.avgPower!=null) state.avgPower=s.avgPower;
+  if(s.ftp!=null) state.ftp=s.ftp;
+  if(s.intensityClimb!=null) state.intensityClimb=s.intensityClimb;
+  if(s.intensityFlat!=null) state.intensityFlat=s.intensityFlat;
+  if(s.fatigueDecay!=null) state.fatigueDecay=s.fatigueDecay;
+  if(s.defaultRestMin!=null) state.defaultRestMin=s.defaultRestMin;
+  if(s.startHour!=null) state.startHour=s.startHour;
+  if(s.startMinute!=null) state.startMinute=s.startMinute;
+  if(s.defaultDepartureHour!=null) state.defaultDepartureHour=s.defaultDepartureHour;
+  if(s.stageRests) state.stageRests=s.stageRests;
+  if(s.breakDepartures) state.breakDepartures=s.breakDepartures;
+  if(s.actualTimes) state.actualTimes=s.actualTimes;
+  if(s.actualStart!=null) state.actualStart=s.actualStart;
+  if(s.regMode!=null) state.regMode=s.regMode;
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(_stateToObj()));
+    const el=document.getElementById('save-indicator');
+    if(el){el.textContent='✓ salvato';el.style.color='var(--green)';setTimeout(()=>{el.textContent='';},1800);}
+  } catch(e){}
+}
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw) _applyObj(JSON.parse(raw));
+  } catch(e){}
+}
+
+function exportJSON(){
+  const payload={
+    meta:{event:'Alpi 4000 2026',exportedAt:new Date().toISOString(),version:'1.2'},
+    state:_stateToObj()
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const ts=new Date().toISOString().slice(0,16).replace('T','_').replace(':','h');
+  a.href=url; a.download=`alpi4000_${ts}.json`; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(input){
+  const file=input.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      _applyObj(data.state||data);
+      saveState(); render();
+    } catch(e){ alert('File JSON non valido o incompatibile.'); }
+    input.value='';
+  };
+  reader.readAsText(file);
+}
+
+function resetData(){
+  if(!confirm('Cancellare tutti i dati salvati (parametri, soste, passaggi registrati) e tornare ai valori predefiniti?')) return;
+  try{ localStorage.removeItem(STORAGE_KEY); } catch(e){}
+  location.reload();
+}
+
+// === HELPER: potenza media stimata Modo C ===
+// Potenza salita/piano in funzione del modo attivo (W di pedalata)
+function powerClimbFlat(){
+  if(state.calcMode==='C'){
+    return [state.ftp*state.intensityClimb/100, state.ftp*state.intensityFlat/100];
+  }
+  if(state.calcMode==='B'){
+    return [state.avgPower*1.60, state.avgPower*0.80];
+  }
+  // Modo A: ricava la potenza dalla VAM (salita 7%) e dalla vel. pianura via fisica inversa
+  const m=mass();
+  const pC=state.vam/3600/0.07*m*G*(0.07+CR)/EFF; // P ≈ (VAM in m/s)/sin·m·g·(s+Cr)/η, approx su 7%
+  const vF=state.vFlat/3.6;
+  const pF=(m*G*CR*vF + 0.5*RHO*CDA*vF*vF*vF)/EFF;
+  return [pC, pF];
+}
+
+// Potenza media stimata sul tracciato (W), TIME-weighted come fa Strava.
+// La media è ponderata sul TEMPO di ogni segmento, non sulla distanza: le salite
+// (poca distanza ma molto tempo) pesano di più, come nella realtà.
+function estimateAvgPower(){
+  const [pC,pF]=powerClimbFlat();
+  const pD=15; // discesa: coasting ~15W
+  const m=mass();
+  let sumPt=0,sumT=0;
+  for(let i=1;i<=N;i++){
+    for(const[d,g]of SEGS[i]){
+      const dkm=d/1000; let P,t;
+      if(g<-0.02){ P=pD; t=dkm/V_DESC; }
+      else if(g>0.015){ P=pC; const v=P*EFF/(m*G*(g+CR))*3.6; t=dkm/Math.max(v,3); }
+      else { P=pF; const v=Math.max(solveFlatSpeed(P,g,m),5); t=dkm/v; }
+      sumPt+=P*t; sumT+=t;
+    }
+  }
+  return sumT>0?Math.round(sumPt/sumT):0;
+}
+
+// VAM media effettiva ponderata sui tratti in salita (m/h) — per la scritta in Modo A/B
+function estimateAvgVAM(){
+  let climbD=0,climbVertical=0;
+  for(let i=1;i<=N;i++){
+    for(const[d,g]of SEGS[i]){
+      if(g>0.02){ climbD+=d; climbVertical+=d*g; }
+    }
+  }
+  if(climbD<=0) return 0;
+  // VAM = pendenza media salite × velocità salita; in Modo A è ~state.vam, ma la ricaviamo dal modello fisico
+  if(state.calcMode==='A') return Math.round(state.vam);
+  const [pC]=powerClimbFlat();
+  const sAvg=climbVertical/climbD; // pendenza media salite
+  const m=mass();
+  const vClimb=pC*EFF/(m*G*(sAvg+CR)); // m/s
+  return Math.round(vClimb*sAvg*3600); // VAM m/h
+}
+
+// === HELPER: tooltip fatica dinamico ===
+function tipFatica(){
+  const d=state.fatigueDecay;
+  let vals=[];
+  for(let day=1;day<=6;day++){
+    const f=Math.max(50,Math.round((1-d/100*(day-1))*100));
+    vals.push(`G${day}=${f}%`);
+  }
+  const txt=`Decadimento cumulativo per giorno. Con ${d}%/g: ${vals.join(' · ')}. `+
+    `Comportamento tipico: il calo di rendimento si concentra nel passaggio dal primo al secondo giorno, poi tende a stabilizzarsi (l'organismo si adatta al carico ripetuto). `+
+    `3% è conservativo e corretto per pianificazione. Valori >5% descrivono atleti non allenati o condizioni avverse.`;
+  return tip(txt);
 }
 
 function toggleBreak(id){
@@ -1192,6 +1690,7 @@ function toggleBreak(id){
 function applyPreset(k){state.dayBreaks=new Set(PRESETS[k]||[]); render()}
 function setMode(m){state.calcMode=m; render()}
 
+loadState();
 render();
 </script>
 </body>
